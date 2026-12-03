@@ -49,6 +49,8 @@ h1{font-size:clamp(26px,7.5vw,34px)}h2{font-size:26px;margin:28px 0 10px}
 .ab-steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:2px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
 .ab-steps li::before{content:counter(s);grid-row:1/3;width:36px;height:36px;border-radius:18px;display:grid;place-items:center;background:var(--sig);color:#0a0a0a;font-family:"Bebas Neue",sans-serif;font-size:22px}
 .ab-steps b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:22px;color:var(--sig)}.ab-steps span{font-size:15px;color:var(--dim)}
+.pn{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}.pn li::marker{color:var(--sig)}
+.linkbtn{background:none;border:0;min-height:40px;padding:0;color:var(--sig);text-decoration:underline;font-size:14px;justify-self:center}
 .ab-sec{border-top:1px solid var(--line);padding-top:10px}.ab-sec h3{font-size:22px;color:var(--sig);margin:0 0 4px}.ab-sec p{margin:0 0 6px;font-size:15px}
 .ser{border-top:1px solid var(--line);padding-top:10px}.ser b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:22px;color:var(--sig);display:block}.ser p{margin:0;font-size:15px}
 button,select,input,textarea{font:inherit;color:inherit}
@@ -273,7 +275,7 @@ const finishedIn=k=>S.items.filter(i=>i.shelf==='read'&&(i.finished||'').startsW
 window.covErr=im=>{const d=im.parentNode;if(!d)return;const h=+im.dataset.h||0;d.style.background=`linear-gradient(160deg,hsl(${h} 45% 32%),hsl(${(h+40)%360} 50% 14%))`;d.textContent=im.dataset.t||''};
 const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
 const okSrc=u=>typeof u==='string'&&(u.startsWith('data:image/')||u.startsWith('https://'));
-const cover=i=>okSrc(i.cover)?`<div class="cov" aria-hidden="true"><img src="${esc(i.cover)}" alt="" loading="lazy" data-t="${esc(i.title.slice(0,40))}" data-h="${hue(i.title)}" onerror="covErr(this)"></div>`:`<div class="cov" aria-hidden="true" style="background:linear-gradient(160deg,hsl(${hue(i.title)} 45% 32%),hsl(${(hue(i.title)+40)%360} 50% 14%))">${esc(i.title.slice(0,40))}</div>`;
+const cover=i=>okSrc(i.cover)?`<div class="cov" aria-hidden="true"><img src="${esc(i.cover)}" alt="" data-t="${esc(i.title.slice(0,40))}" data-h="${hue(i.title)}" onerror="covErr(this)"></div>`:`<div class="cov" aria-hidden="true" style="background:linear-gradient(160deg,hsl(${hue(i.title)} 45% 32%),hsl(${(hue(i.title)+40)%360} 50% 14%))">${esc(i.title.slice(0,40))}</div>`;
 const bats=(n,sz=22)=>{const row=c=>[1,2,3,4,5].map(()=>`<i class="batic${c?' on':''}" style="width:${sz}px"></i>`).join('');return `<span class="bats" role="img" aria-label="Bat-Rating ${fmtN(n)} of 5">${row(0)}<span class="ov" style="width:${(n/5*100).toFixed(1)}%">${row(1)}</span></span>`};
 function streak(){let d=new Date(),n=0,first=true;for(let i=0;i<120;i++){const k=mk(d.getFullYear(),d.getMonth()),c=finishedIn(k).filter(isBook).length;if(c>=goalFor(k))n++;else if(!first)break;first=false;d.setMonth(d.getMonth()-1)}return n}
 function itemCard(i){
@@ -288,6 +290,21 @@ const IG='https://www.instagram.com/batcavebooks/',TT='https://www.tiktok.com/@b
 const BMC='https://buymeacoffee.com/batcavebooks';
 const coffee=(t='Buy me a coffee')=>`<a class="coffee" href="${BMC}" target="_blank" rel="noopener">☕ ${t}</a>`;
 const follow=`<div class="follow"><a href="${IG}" target="_blank" rel="noopener">Instagram</a><a href="${TT}" target="_blank" rel="noopener">TikTok</a>${coffee()}</div>`;
+const APP_VER='1.6';
+const NOTES=[
+ ['1.6','3 Dec 2026',['Tapping Month jumps you back to this month.','Missing covers now load by themselves in the background.']],
+ ['1.5','3 Dec 2026',['Covers are found automatically for the Batcave verdicts and TBR.','New “Find covers” button on your shelves.']],
+ ['1.4','3 Dec 2026',['The Batcave tab: browse every Visual Verdict from @batcavebooks, share them, and add them to your TBR.','Long titles now fit on verdict cards.']],
+ ['1.3','3 Dec 2026',['Restore backup adds books to your log instead of wiping it.']],
+ ['1.2','3 Dec 2026',['New welcome screen, with install steps for Android and iPhone.']],
+ ['1.1','3 Dec 2026',['New readers get a “Fresh start” instead of being told they’re behind.','Pace only says “behind” once you’re a whole book behind.','Covers that won’t load show a title cover instead of a blank box.']],
+ ['1.0','3 Dec 2026',['The Batcave opens: log reads, The Visual Verdict, Bat-Ratings, yearly goals, shelves, cover search and share cards.']]];
+function openNotes(){
+ dlg.innerHTML=`<form method="dialog" class="about"><h2 style="margin:0">Patch notes</h2><div><span class="badge">VERSION ${APP_VER}</span> <span class="note">You’re on the latest.</span></div>
+ ${NOTES.map(([v,d,l],ix)=>`<div class="ab-sec"><h3>v${v}${ix===0?' <span class="note" style="font-family:Barlow,sans-serif">· current</span>':''}</h3><p class="note" style="margin:-2px 0 6px">${d}</p><ul class="pn">${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}
+ <div class="dact"><button type="button" id="nb">Back to About</button><button value="cancel" class="pri">Close</button></div></form>`;
+ dlg.querySelector('#nb').onclick=()=>openAbout();
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 function openAbout(first){
  const inst=location.hostname.endsWith('github.io')?`<div class="ab-sec"><h3>Put it on your home screen</h3>
   <p><b>Android:</b> Chrome → ⋮ → <b>Add to home screen</b>.</p>
@@ -311,8 +328,10 @@ function openAbout(first){
  <div class="ab-sec"><h3>Your books stay yours</h3><p>No account, no ads, no tracking. Everything you log stays on your phone. Copy a backup from Recap now and then.</p></div>
  <div class="ab-sec"><h3>Keep the Batcave lit</h3><p>Free, and built by one bloke in a cave. If it earns a spot on your home screen, a coffee keeps the reviews coming.</p></div>
  ${follow}
+ <button type="button" class="linkbtn" id="pn">Patch notes · v${APP_VER}</button>
  <div class="dact"><button value="cancel" class="${first?'pri':''}">${first?'Open the cave':'Close'}</button></div></form>`;
- dlg.showModal()}
+ dlg.querySelector('#pn').onclick=openNotes;
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 function pace(k,books,g){
  const now=new Date(),isNow=k===mk(now.getFullYear(),now.getMonth()),D=new Date(view.y,view.m+1,0).getDate();
  if(books>=g)return{t:'lit',h:'Signal’s lit.',s:books>g?`Goal smashed by ${books-g}. Show-off.`:'Goal hit. Anything else is a bonus round.'};
@@ -467,9 +486,10 @@ async function fillPubCovers(){if(covBusy)return;covBusy=true;let changed=false;
  const jobs=[...PUBR.items.map(r=>[r.title,r.author]),...(PUB.items||[]).map(p=>[p.t,p.c])].filter(([t,c])=>COV[ckey(t,c)]===undefined);
  for(const [t,c] of jobs){await findCover(t,c);changed=true;await new Promise(z=>setTimeout(z,250))}
  covBusy=false;if(changed&&(location.hash.slice(1)||'month')==='shelves')render()}
-async function fillMyCovers(btn){const miss=S.items.filter(i=>!okSrc(i.cover));if(!miss.length){toast('Every book already has a cover');return}
- let n=0;for(const [ix,i] of miss.entries()){if(btn)btn.textContent=`Finding covers… ${ix+1}/${miss.length}`;const u=await findCover(i.title,i.creator);if(u){i.cover=await keepCover(u);n++;save()}await new Promise(z=>setTimeout(z,250))}
- render();toast(n?`Found ${n} cover${n===1?'':'s'}`:'No covers found — try Edit → search')}
+let myBusy=false;
+async function fillMyCovers(btn,quiet){if(myBusy)return;const miss=S.items.filter(i=>!okSrc(i.cover)&&(!quiet||COV[ckey(i.title,i.creator)]===undefined||COV[ckey(i.title,i.creator)]));if(!miss.length){if(!quiet)toast('Every book already has a cover');return}myBusy=true;
+ let n=0;for(const [ix,i] of miss.entries()){if(btn)btn.textContent=`Finding covers… ${ix+1}/${miss.length}`;const u=await findCover(i.title,i.creator);if(u){i.cover=await keepCover(u);n++;save();if(!document.querySelector('dialog[open]'))render()}await new Promise(z=>setTimeout(z,250))}
+ myBusy=false;render();if(!quiet)toast(n?`Found ${n} cover${n===1?'':'s'}`:'No covers found — try Edit → search')}
 async function keepCover(url){/* store a small copy on the phone so covers work offline and on the share cards */
  try{const r=await fetch(url,{mode:'cors'});if(!r.ok)throw 0;const b=await r.blob();if(b.size<200)throw 0;return (await shrink(b))||url}catch(e){return url}}
 /* ---------- dialogs ---------- */
@@ -712,6 +732,8 @@ app.addEventListener('input',e=>{if(e.target.id==='sq2'){shelfQ=e.target.value;c
 }catch(e){PUB.state='nodb'}
  if((location.hash.slice(1)||'month')==='shelves'||!S.items.length)render()})();
 addEventListener('hashchange',render);
+document.querySelector('nav a[href="#month"]').addEventListener('click',()=>{const d=new Date();view={y:d.getFullYear(),m:d.getMonth()};if((location.hash.slice(1)||'month')==='month'){render();scrollTo(0,0)}});
+setTimeout(()=>fillMyCovers(null,true),1500);
 if(location.hash==='#import-reads'){S.seenIntro=1;setTimeout(importReads,500)}
 else if(!S.seenIntro){S.seenIntro=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}setTimeout(()=>openAbout(true),400)}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
