@@ -1,0 +1,705 @@
+{
+ "updated": "2026-12-03",
+ "items": [
+  {
+   "title": "Glorious Exploits",
+   "author": "Ferdia Lennon",
+   "format": "book",
+   "finished": "2026-11-25",
+   "rating": 4.25,
+   "review": "A modern ancient tragic comedy. Lennon takes huge liberties with this format and nails it. The laugh-out-loud moments hook you early, and keep you on the edge of your front row seat for the inevitable tragedy.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      3.8,
+      4.2,
+      3.9,
+      4.5,
+      5.0
+     ]
+    },
+    {
+     "name": "Violence",
+     "pts": [
+      2.45,
+      3.05,
+      2.85,
+      3.9,
+      5.0
+     ]
+    },
+    {
+     "name": "Dialogue",
+     "pts": [
+      4.4,
+      4.5,
+      4.6,
+      4.6,
+      4.7
+     ]
+    },
+    {
+     "name": "Comedy",
+     "pts": [
+      5.0,
+      4.4,
+      4.0,
+      3.25,
+      2.1
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Buffalo Hunter Hunter",
+   "author": "Stephen Graham Jones",
+   "format": "book",
+   "finished": "2026-11-01",
+   "rating": 4.5,
+   "review": "A fresh take on the age-old vampire story. I'm not usually a horror reader, but the concept and setting made this too intriguing a book to pass up. In less skilled hands, this would have descended into the ridiculous, but Jones has made the most unlikely story one of the best horrors I've read in years. Read it if you fancy something unlike anything else you'll pick up.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      3.05,
+      3.65,
+      4.15,
+      4.35,
+      4.55
+     ]
+    },
+    {
+     "name": "Horror",
+     "pts": [
+      3.3,
+      4.0,
+      4.45,
+      4.85,
+      4.65
+     ]
+    },
+    {
+     "name": "Arty",
+     "pts": [
+      4.4,
+      4.5,
+      4.6,
+      4.6,
+      4.7
+     ]
+    },
+    {
+     "name": "Violence",
+     "pts": [
+      2.5,
+      4.2,
+      3.05,
+      4.8,
+      3.85
+     ]
+    }
+   ]
+  },
+  {
+   "title": "On the Calculation of Volume I",
+   "author": "Solvej Balle",
+   "format": "book",
+   "finished": "2026-10-08",
+   "rating": 4.75,
+   "review": "Unlike anything else you'll read. A simple time-loop idea becomes an incredibly engaging and complex human circumstance, and Balle uses it not as a lens but rather a prism, refracting Tara's lived experience and splitting the underlying idea into six separate and equally vibrant colours. It's a remarkable book in an extraordinary series.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      3.25,
+      3.75,
+      4.15,
+      4.3,
+      4.45
+     ]
+    },
+    {
+     "name": "Arty",
+     "pts": [
+      4.25,
+      4.35,
+      4.45,
+      4.35,
+      4.45
+     ]
+    },
+    {
+     "name": "Sci-Fi",
+     "pts": [
+      4.0,
+      4.65,
+      4.2,
+      3.85,
+      3.65
+     ]
+    },
+    {
+     "name": "Page Turner",
+     "pts": [
+      3.85,
+      3.3,
+      4.1,
+      3.55,
+      4.45
+     ]
+    }
+   ]
+  },
+  {
+   "title": "John of John",
+   "author": "Douglas Stuart",
+   "format": "book",
+   "finished": "2026-09-15",
+   "rating": 4,
+   "review": "A beautiful book filled with deafening silences. Going in, I had hoped it wasn't another wind-swept, alcohol-soaked story of working class homosexuality and having finished, I am so glad that it was. Stuart is a brilliant writer, and this is his best novel yet. It is a warm, tender and heart-wrenching novel you'll remember for years.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      3.15,
+      3.9,
+      3.7,
+      4.2,
+      4.6
+     ]
+    },
+    {
+     "name": "Arty",
+     "pts": [
+      4.35,
+      4.45,
+      4.35,
+      4.5,
+      4.45
+     ]
+    },
+    {
+     "name": "Suspense",
+     "pts": [
+      2.85,
+      3.55,
+      4.1,
+      4.6,
+      4.0
+     ]
+    },
+    {
+     "name": "Dialogue",
+     "pts": [
+      2.7,
+      3.5,
+      2.45,
+      3.75,
+      2.95
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Rain Heron",
+   "author": "Robbie Arnott",
+   "format": "book",
+   "finished": "2026-08-22",
+   "rating": 4,
+   "review": "A beautiful book filled with contradictions. Ethereal in parts and grounded in others, it rewards patience and is the perfect slow read. Connections between characters, themes and events all whisper to you between the moments you are reading. Slow down and take a moment between chapters to fully enjoy this wonderful book.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      3.45,
+      3.8,
+      4.05,
+      4.25,
+      4.55
+     ]
+    },
+    {
+     "name": "Violence",
+     "pts": [
+      1.35,
+      2.0,
+      2.1,
+      2.65,
+      4.55
+     ]
+    },
+    {
+     "name": "Page Turner",
+     "pts": [
+      3.2,
+      3.2,
+      2.55,
+      3.2,
+      4.5
+     ]
+    },
+    {
+     "name": "Suspense",
+     "pts": [
+      1.9,
+      2.45,
+      3.0,
+      3.55,
+      4.65
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lonesome Dove",
+   "author": "Larry McMurtry",
+   "format": "book",
+   "finished": "2026-07-29",
+   "rating": 5,
+   "review": "Earns its Pulitzer IMHO. It's funny before it's devastating, and McMurtry never once tips his hand about which one you're getting on a given page. I'd recommend you read it for Gus McCrae alone. It's worth the hype.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      4.35,
+      4.45,
+      4.5,
+      4.7,
+      4.9
+     ]
+    },
+    {
+     "name": "Comedy",
+     "pts": [
+      4.45,
+      4.6,
+      3.95,
+      2.5,
+      1.5
+     ]
+    },
+    {
+     "name": "Page Turner",
+     "pts": [
+      2.95,
+      3.25,
+      2.75,
+      3.95,
+      4.9
+     ]
+    },
+    {
+     "name": "Heartbreak",
+     "pts": [
+      1.05,
+      1.5,
+      2.5,
+      3.95,
+      4.9
+     ]
+    }
+   ]
+  },
+  {
+   "title": "There Is No Antimemetics Division",
+   "author": "qntm",
+   "format": "book",
+   "finished": "2026-07-05",
+   "rating": 4.75,
+   "review": "The premise alone, a monster you cannot remember well enough to fight effectively, is genuinely unsettling as soon as it stops being genuinely intriguing. This sci-fi novel becomes a horror about midway through the book when the overwhelming stakes become clear. qntm doesn't revel in the horror, but there is a sequence involving a drug that prevents forgetting that will stay with me for a very, very long time. #irony",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      4.45,
+      4.45,
+      1.85,
+      4.45,
+      4.45
+     ]
+    },
+    {
+     "name": "Sci-Fi",
+     "pts": [
+      3.0,
+      4.9,
+      2.95,
+      4.8,
+      4.95
+     ]
+    },
+    {
+     "name": "Page Turner",
+     "pts": [
+      4.65,
+      4.65,
+      2.05,
+      4.65,
+      4.65
+     ]
+    },
+    {
+     "name": "Horror",
+     "pts": [
+      2.0,
+      2.0,
+      2.1,
+      3.45,
+      4.9
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Ministry of Time",
+   "author": "Kaliane Bradley",
+   "format": "book",
+   "finished": "2026-06-12",
+   "rating": 3.7,
+   "review": "An imaginative debut from a talented author. It blends sci-fi, romance and suspense well, but never truly shines at any one of them. The premise is fascinating and worth your time alone.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      4.0,
+      4.0,
+      3.35,
+      4.0,
+      4.0
+     ]
+    },
+    {
+     "name": "Comedy",
+     "pts": [
+      4.45,
+      4.45,
+      2.75,
+      2.4,
+      3.15
+     ]
+    },
+    {
+     "name": "Page Turner",
+     "pts": [
+      1.5,
+      3.8,
+      1.45,
+      2.1,
+      3.8
+     ]
+    },
+    {
+     "name": "Suspense",
+     "pts": [
+      1.15,
+      1.15,
+      1.15,
+      1.15,
+      3.75
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Days Without End",
+   "author": "Sebastian Barry",
+   "format": "book",
+   "finished": "2026-05-19",
+   "rating": 4.75,
+   "review": "I absolutely loved Days Without End. It was such an unexpected and rewarding surprise. It was a recommendation from my brother. It is a beautiful, thought-provoking and raw novel.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      1.95,
+      3.35,
+      4.45,
+      4.6,
+      4.6
+     ]
+    },
+    {
+     "name": "Arty",
+     "pts": [
+      4.8,
+      4.9,
+      4.85,
+      4.8,
+      4.85
+     ]
+    },
+    {
+     "name": "History",
+     "pts": [
+      1.9,
+      2.0,
+      1.9,
+      2.05,
+      1.95
+     ]
+    },
+    {
+     "name": "Page Turner",
+     "pts": [
+      4.0,
+      4.2,
+      3.9,
+      4.35,
+      4.05
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Devils",
+   "author": "Joe Abercrombie",
+   "format": "book",
+   "finished": "2026-04-25",
+   "rating": 4.4,
+   "review": "A delightful book. Abercrombie takes a fistful of fantasy clichés, turns them on their head and crafts a funny, propulsive and hugely entertaining yarn that doesn't take itself too seriously.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      2.55,
+      3.05,
+      4.7,
+      4.95,
+      4.4
+     ]
+    },
+    {
+     "name": "Comedy",
+     "pts": [
+      3.6,
+      4.0,
+      4.95,
+      3.85,
+      4.0
+     ]
+    },
+    {
+     "name": "Page Turner",
+     "pts": [
+      2.1,
+      4.2,
+      4.5,
+      4.7,
+      4.95
+     ]
+    },
+    {
+     "name": "Violence",
+     "pts": [
+      3.1,
+      3.35,
+      3.9,
+      4.15,
+      4.6
+     ]
+    }
+   ]
+  },
+  {
+   "title": "James",
+   "author": "Percival Everett",
+   "format": "book",
+   "finished": "2026-04-01",
+   "rating": 5,
+   "review": "I loved James and think everyone should read it. Even if you are not a fan of literary fiction, or as this is billed, a 'historical correction', do yourself a favour and pick it up now.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      2.55,
+      4.0,
+      4.95,
+      4.95,
+      4.95
+     ]
+    },
+    {
+     "name": "Arty",
+     "pts": [
+      4.95,
+      4.95,
+      4.95,
+      4.95,
+      4.95
+     ]
+    },
+    {
+     "name": "History",
+     "pts": [
+      4.2,
+      4.8,
+      4.95,
+      4.95,
+      4.95
+     ]
+    },
+    {
+     "name": "Satisfying End",
+     "pts": [
+      4.95,
+      4.95,
+      4.95,
+      4.95,
+      4.95
+     ]
+    }
+   ]
+  },
+  {
+   "title": "All the Colours of the Dark",
+   "author": "Chris Whitaker",
+   "format": "book",
+   "finished": "2026-03-09",
+   "rating": 4.25,
+   "review": "Such an exciting read. Chapters are often just one page long, and that really does drive the blistering pace of this book. When people say 'page turner', they mean books like this.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      3.85,
+      3.85,
+      3.85,
+      3.85,
+      3.85
+     ]
+    },
+    {
+     "name": "Satisfying End",
+     "pts": [
+      4.5,
+      4.55,
+      4.55,
+      4.55,
+      4.6
+     ]
+    },
+    {
+     "name": "Page Turner",
+     "pts": [
+      4.6,
+      4.55,
+      4.55,
+      4.6,
+      4.55
+     ]
+    },
+    {
+     "name": "Suspense",
+     "pts": [
+      1.0,
+      2.3,
+      3.6,
+      5.0,
+      5.0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Stoner",
+   "author": "John Williams",
+   "format": "book",
+   "finished": "2026-02-13",
+   "rating": 5,
+   "review": "A truly wonderful book. It came highly recommended, and I concur. If you are curious to read an internet '5 star' book, let it be Stoner.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      3.05,
+      3.5,
+      4.0,
+      4.5,
+      5.0
+     ]
+    },
+    {
+     "name": "Satisfying End",
+     "pts": [
+      1.05,
+      2.05,
+      3.05,
+      4.0,
+      5.0
+     ]
+    },
+    {
+     "name": "Page Turner",
+     "pts": [
+      4.2,
+      4.4,
+      4.6,
+      4.8,
+      5.0
+     ]
+    },
+    {
+     "name": "Arty",
+     "pts": [
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fight Club",
+   "author": "Chuck Palahniuk",
+   "format": "book",
+   "finished": "2026-01-20",
+   "rating": 4.6,
+   "review": "An urgent and kinetic novel that still feels edgy and relevant 30 years on. I loved reconnecting with the characters, and highly recommend it.",
+   "lines": [
+    {
+     "name": "Violence",
+     "pts": [
+      4.15,
+      4.15,
+      4.15,
+      4.05,
+      4.15
+     ]
+    },
+    {
+     "name": "Suspense",
+     "pts": [
+      1.1,
+      1.2,
+      1.4,
+      3.35,
+      4.8
+     ]
+    },
+    {
+     "name": "Page Turner",
+     "pts": [
+      4.9,
+      4.9,
+      4.9,
+      4.9,
+      4.9
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      4.3,
+      4.65,
+      4.55,
+      4.2,
+      4.25
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -235,6 +235,28 @@ function ring(p,label,id){const C=2*Math.PI*120;return `<svg viewBox="0 0 300 30
   <circle class="arc" cx="150" cy="150" r="120" fill="none" stroke="#f0c040" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 150 150)"/>
  </svg>`}
 /* ---------- public TBR (owner publishes, followers browse + copy) ---------- */
+let PUBR={items:[],state:'loading'};
+const pubItem=r=>{const used=[];return {title:r.title,creator:r.author||'',format:r.format||'book',finished:r.finished||'',rating:r.rating||null,review:r.review||'',cover:null,verdict:Array.isArray(r.lines)&&r.lines.length?{lines:r.lines.map(l=>{const c=colFor(l.name,used);used.push(c);return {name:l.name,color:c,pts:l.pts}})}:null}};
+function pubVerdicts(){
+ if(PUBR.state==='loading')return '<div class="empty">Opening the verdicts…</div>';
+ if(!PUBR.items.length)return '';
+ const mine=new Set(S.items.map(i=>String(i.title).trim().toLowerCase()));
+ return `<h2>The verdicts</h2><p class="note" style="margin:-4px 0 10px">Every Visual Verdict from @batcavebooks, newest first. Tap one for the full graph.</p><div class="rows">${PUBR.items.map((r,ix)=>{const it=pubItem(r);return `<button class="row" data-act="pubv" data-ix="${ix}">${cover(it)}<span class="rt"><b>${esc(it.title)}</b><span>${esc(it.creator)}</span>${it.rating?`<span class="rr">${bats(it.rating,16)} ${fmtN(it.rating)}</span>`:''}</span>${it.verdict?`<span class="rg">${graph(it.verdict,{mini:true})}</span>`:''}</button>`}).join('')}</div>`}
+function openPubVerdict(ix){const r=PUBR.items[ix];if(!r)return;const it=pubItem(r),has=S.items.some(i=>String(i.title).trim().toLowerCase()===it.title.trim().toLowerCase());
+ dlg.innerHTML=`<form method="dialog" id="f"><div><span class="badge">THE VISUAL VERDICT</span></div><h2 style="margin:0">${esc(it.title)}</h2><div class="note" style="margin-top:-8px">${esc(it.creator)}${it.finished?' · read '+esc(MONTHS[+it.finished.slice(5,7)-1]||'')+' '+esc(it.finished.slice(0,4)):''}</div>
+ ${it.rating?`<div>${bats(it.rating,30)} <b style="color:var(--sig);font-size:20px;margin-left:6px">${fmtN(it.rating)}</b> <span class="note">Batarangs out of 5</span></div>`:''}
+ ${it.verdict?`<div class="gbox">${graph(it.verdict)}${legend(it.verdict)}</div>`:''}
+ ${it.review?`<p class="rev" style="font-size:16px;margin:0">“${esc(it.review)}”</p>`:''}
+ <div class="dact">${has?'<span class="tag" style="color:var(--sig);border-color:var(--sig);align-self:center">On your shelves</span>':'<button type="button" class="pri" id="pg">Add to my TBR</button>'}<button type="button" id="ps">Share this verdict</button><button value="cancel">Close</button></div></form>`;
+ const pg=dlg.querySelector('#pg');if(pg)pg.onclick=()=>{S.items.push({id:uid(),added:today(),title:it.title,creator:it.creator,format:it.format,shelf:'tbr',cover:null,finished:null,rating:null,review:'',verdict:null,from:'batcavebooks'});save();dlg.close();render();toast('Added to your TBR')};
+ dlg.querySelector('#ps').onclick=async()=>{toast('Drawing the verdict…');const bl=await verdictCard(it);if(!bl){toast('Couldn’t draw the card');return}dlg.close();openShare({blob:bl,cap:vCaption(it),slug:it.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40),head:'Share the verdict',preview:URL.createObjectURL(bl)})};
+ dlg.showModal()}
+async function importReads(){try{const r=await fetch('reads.json',{cache:'no-cache'});if(!r.ok)throw 0;const raw=await r.json();const its=(raw.items||[]).map(pubItem);
+ dlg.innerHTML=`<form method="dialog" id="f"><h2 style="margin:0">Add the Batcave verdicts to your log?</h2><p style="margin:0">${its.length} books, with their dates, Bat-Ratings, reviews and graphs, go onto your Read shelf. Books already there are skipped.</p><div class="dact"><button value="cancel">Not now</button><button class="pri" value="ok">Add ${its.length} books</button></div></form>`;
+ dlg.querySelector('#f').onsubmit=e=>{if(e.submitter&&e.submitter.value!=='ok')return;const key=i=>String(i.title||'').trim().toLowerCase()+'|'+(i.finished||'');const have=new Set(S.items.map(key));let n=0;
+  its.forEach(i=>{if(have.has(key(i)))return;S.items.push(Object.assign({id:uid(),added:i.finished||today(),shelf:'read'},i));n++});
+  const first=its.map(i=>i.finished).filter(Boolean).sort()[0];if(first&&(!S.since||first<S.since))S.since=first;save();render();toast(`${n} verdict${n===1?'':'s'} added to your log`)};
+ history.replaceState(null,'',location.pathname);dlg.showModal()}catch(e){toast('Couldn’t load reads.json')}}
 let PUB={items:null,state:'loading',updated:''},OWNER=false,DB=null,pubT=null,lastPub=null;
 const pubList=()=>S.items.filter(i=>i.shelf==='tbr').sort((a,b)=>(a.added||'').localeCompare(b.added||'')).map(i=>({t:i.title,c:i.creator||'',f:i.format,a:i.added||''}));
 function pushTBR(){return;/* GitHub version: the Batcave TBR comes from tbr.json in the repo */clearTimeout(pubT);pubT=setTimeout(async()=>{const s=JSON.stringify(pubList());if(s===lastPub)return;try{await DB.doc('public/tbr').set({items:s,updated:today()});lastPub=s}catch(e){}},800)}
@@ -245,7 +267,7 @@ function vPub(){
  else if(PUB.state==='err')body='<div class="empty">Couldn’t reach the Batcave. Try again in a bit.</div>';
  else if(!PUB.items.length)body=`<div class="empty">${OWNER?'Your TBR shelf is empty, so followers see nothing yet.':'The pile is empty. Suspicious.'}</div>`;
  else body=PUB.items.map((p,ix)=>{const has=mine.has(p.t.trim().toLowerCase());return `<article class="otg sm">${cover({title:p.t})}<div class="meta"><h3>${esc(p.t)}</h3><div class="by">${esc(p.c||'Unknown creator')}</div><span class="tag">${esc(FMT[p.f]||'Book')}</span>${OWNER?'':`<div class="acts">${has?'<span class="tag" style="color:var(--sig);border-color:var(--sig)">On your shelves</span>':`<button class="pri" data-act="grab" data-ix="${ix}">Add to my TBR</button>`}</div>`}</div></article>`}).join('');
- return `<section class="intro"><h3>Welcome to the Batcave</h3><p>Batman, comics and literary fiction. No romantasy. Every book gets The Visual Verdict: no jury, no appeal.</p><div class="follow"><a href="${IG}" target="_blank" rel="noopener">Instagram</a><a href="${TT}" target="_blank" rel="noopener">TikTok</a><button data-act="about">More about the Batcave</button></div></section><p class="note" style="margin:14px 0 10px">${OWNER?'This is what followers see. It updates from your TBR shelf automatically.':'What’s next in the Batcave. Add anything that catches your eye to your own TBR.'}${PUB.updated?' Updated '+esc(PUB.updated)+'.':''}</p><div class="list">${body}</div>`}
+ return `<section class="intro"><h3>Welcome to the Batcave</h3><p>Batman, comics and literary fiction. No romantasy. Every book gets The Visual Verdict: no jury, no appeal.</p><div class="follow"><a href="${IG}" target="_blank" rel="noopener">Instagram</a><a href="${TT}" target="_blank" rel="noopener">TikTok</a><button data-act="about">More about the Batcave</button></div></section><p class="note" style="margin:14px 0 10px">${OWNER?'This is what followers see. It updates from your TBR shelf automatically.':'What’s next in the Batcave. Add anything that catches your eye to your own TBR.'}${PUB.updated?' Updated '+esc(PUB.updated)+'.':''}</p>${pubVerdicts()}<h2>Up next in the Batcave</h2><div class="list">${body}</div>`}
 const finishedIn=k=>S.items.filter(i=>i.shelf==='read'&&(i.finished||'').startsWith(k)).sort((a,b)=>(b.finished||'').localeCompare(a.finished||''));
 window.covErr=im=>{const d=im.parentNode;if(!d)return;const h=+im.dataset.h||0;d.style.background=`linear-gradient(160deg,hsl(${h} 45% 32%),hsl(${(h+40)%360} 50% 14%))`;d.textContent=im.dataset.t||''};
 const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
@@ -343,7 +365,7 @@ function shelfBody(){
   return head+(open?[...ms].map(([m,arr])=>`<h3 class="mhead">${m.length===7?MONTHS[+m.slice(5,7)-1]:'Undated'} <span class="note">· ${arr.length} book${arr.length===1?'':'s'}</span></h3>${renderGroup(arr)}`).join(''):'')}).join('')}
 function vShelves(){
  const own=shelf!=='pub';
- return header+`<div class="seg" role="group" aria-label="Shelf">${Object.entries(SHELF).map(([k,v])=>`<button data-act="shelf" data-s="${k}" aria-pressed="${k===shelf}">${v} (${S.items.filter(i=>i.shelf===k).length})</button>`).join('')}<button data-act="shelf" data-s="pub" aria-pressed="${shelf==='pub'}">Batcave TBR</button></div>
+ return header+`<div class="seg" role="group" aria-label="Shelf">${Object.entries(SHELF).map(([k,v])=>`<button data-act="shelf" data-s="${k}" aria-pressed="${k===shelf}">${v} (${S.items.filter(i=>i.shelf===k).length})</button>`).join('')}<button data-act="shelf" data-s="pub" aria-pressed="${shelf==='pub'}">Batcave</button></div>
  ${own?`<div class="stool"><input type="search" id="sq2" placeholder="Search title or author" value="${esc(shelfQ)}" aria-label="Search this shelf" autocomplete="off"><div class="vt" role="group" aria-label="View">${VIEWS.map(([k,l])=>`<button data-act="view" data-v="${k}" aria-pressed="${shelfView()===k}">${l}</button>`).join('')}</div></div><div id="shelfBody" style="margin-top:12px">${shelfBody()}</div>`:vPub()}`}
 function openDetail(it){dlg.innerHTML=`<form method="dialog" style="padding:12px">${itemCard(it)}<div class="dact" style="margin-top:4px"><button value="cancel">Close</button></div></form>`;dlg.showModal()}
 function vStats(){
@@ -381,7 +403,7 @@ function render(){
 }
 /* ---------- recap canvas ---------- */
 const loadImg=src=>new Promise(r=>{if(!okSrc(src))return r(null);const im=new Image();if(!src.startsWith('data:'))im.crossOrigin='anonymous';im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
-function wrap(ctx,t,x,y,w,lh,max){const ws=String(t).split(' ');let l='',n=0;for(const w2 of ws){const tt=l?l+' '+w2:w2;if(ctx.measureText(tt).width>w&&l){ctx.fillText(l,x,y+n*lh);n++;l=w2;if(n>=max-1){break}}else l=tt}if(n<max)ctx.fillText(l,x,y+n*lh)}
+function wrap(ctx,t,x,y,w,lh,max){const ws=String(t).split(' ');let l='',n=0,cut=false;for(let k=0;k<ws.length;k++){const w2=ws[k],tt=l?l+' '+w2:w2;if(ctx.measureText(tt).width>w&&l){if(n>=max-1){cut=true;break}ctx.fillText(l,x,y+n*lh);n++;l=w2}else l=tt}if(cut){while(l&&ctx.measureText(l+'…').width>w)l=l.replace(/\s*\S+$/,'');l+='…'}if(n<max)ctx.fillText(l,x,y+n*lh)}
 async function drawRecap(){
  const k=mk(view.y,view.m),done=finishedIn(k),books=done.filter(isBook),g=goalFor(k);
  try{await Promise.all([document.fonts.load('80px "Bebas Neue"'),document.fonts.load('700 30px Barlow')])}catch(e){}
@@ -529,12 +551,19 @@ function openGoal(){
 function openText(mode){
  const data=JSON.stringify(S);
  dlg.innerHTML=`<form method="dialog" id="f"><h2 style="margin:0">${mode==='export'?'Your backup':'Restore a backup'}</h2>
- <p class="note" style="margin:0">${mode==='export'?'Copy this and keep it in Notes or email it to yourself.':'Paste a backup below. This replaces what’s on this phone.'}</p>
+ <p class="note" style="margin:0">${mode==='export'?'Copy this and keep it in Notes or email it to yourself.':'Paste a backup or a book list from Claude below. Books are added to what’s already here, and duplicates are skipped.'}</p>
  <textarea name="t" style="min-height:160px;font-size:13px" ${mode==='export'?'readonly':''}>${mode==='export'?esc(data):''}</textarea><p class="note" id="st" style="margin:0"></p>
+ ${mode==='export'?'':'<label style="display:flex;align-items:center;gap:10px;color:var(--ink)"><input type="checkbox" name="rep" style="width:22px;min-height:22px"> Replace everything instead (wipes this phone’s log first)</label>'}
  <div class="dact"><button value="cancel" formnovalidate>Close</button>${mode==='export'?'<button type="button" class="pri" id="cp">Copy</button>':'<button class="pri" value="ok">Restore</button>'}</div></form>`;
  const f=dlg.querySelector('#f'),cp=dlg.querySelector('#cp');
  if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(data);toast('Backup copied')}catch(e){f.t.select();dlg.querySelector('#st').textContent='Text selected — use your phone’s Copy.'}};
- f.onsubmit=e=>{if(mode==='export'||(e.submitter&&e.submitter.value!=='ok'))return;try{const o=JSON.parse(f.t.value);if(!Array.isArray(o.items))throw 0;S=Object.assign({goals:{},yearGoals:{}},o);save();render();toast('Restored')}catch(x){e.preventDefault();dlg.querySelector('#st').textContent='That doesn’t look like a Batcave backup.'}};
+ f.onsubmit=e=>{if(mode==='export'||(e.submitter&&e.submitter.value!=='ok'))return;try{const o=JSON.parse(f.t.value);if(!Array.isArray(o.items))throw 0;
+   if(f.rep&&f.rep.checked){S=Object.assign({goals:{},yearGoals:{}},o);save();render();toast('Restored');return}
+   const key=i=>String(i.title||'').trim().toLowerCase()+'|'+(i.finished||'');const have=new Set(S.items.map(key)),ids=new Set(S.items.map(i=>i.id));let n=0;
+   o.items.forEach(i=>{if(!i||!i.title||have.has(key(i)))return;const c=Object.assign({shelf:'read',format:'book',added:i.finished||today(),cover:null,rating:null,review:'',verdict:null},i);if(!c.id||ids.has(c.id))c.id=uid();ids.add(c.id);have.add(key(c));S.items.push(c);n++});
+   if(o.yearGoals)Object.entries(o.yearGoals).forEach(([y,g])=>{if(S.yearGoals[y]===undefined)S.yearGoals[y]=g});
+   if(o.since&&(!S.since||o.since<S.since))S.since=o.since;
+   save();render();toast(n?`${n} book${n===1?'':'s'} added to your log`:'Nothing new — those books are already here')}catch(x){e.preventDefault();dlg.querySelector('#st').textContent='That doesn’t look like a Batcave backup.'}};
  dlg.showModal();
 }
 const PLAT={ig:{n:'Instagram',d:'4:5 post card',url:()=>'https://www.instagram.com/',how:'Open Instagram, tap + → Post, pick the card from your Photos, then paste the caption.',c:'#e1306c'},
@@ -564,7 +593,7 @@ async function verdictCard(it){
  // title block
  const tx=400,tw=W-70-tx;let ty=300;x.fillStyle='#f5f5f5';let fs=92;x.font=`${fs}px ${BB}`;
  const lines=t=>{const ws=String(t).toUpperCase().split(' '),out=[];let l='';for(const w of ws){const tt=l?l+' '+w:w;if(x.measureText(tt).width>tw&&l){out.push(l);l=w}else l=tt}out.push(l);return out};
- let ls=lines(it.title);while(ls.length>3&&fs>56){fs-=8;x.font=`${fs}px ${BB}`;ls=lines(it.title)}ls=ls.slice(0,3);
+ let ls=lines(it.title);const tooBig=()=>ls.length>3||ls.some(l=>x.measureText(l).width>tw)||(ls.length-1)*fs*.92>140;while(tooBig()&&fs>44){fs-=4;x.font=`${fs}px ${BB}`;ls=lines(it.title)}ls=ls.slice(0,3);
  ls.forEach((l,i)=>x.fillText(l,tx,ty+i*fs*.92));ty+=(ls.length-1)*fs*.92+50;
  if(it.creator){x.fillStyle='#aaaaaa';x.font=`600 32px ${BR}`;x.fillText('by '+it.creator,tx,ty);ty+=40}
  if(it.rating){ty+=40;const bw2=96,bh=Math.round(96/BATR),gap=22;const tb=col=>{const t=document.createElement('canvas');t.width=bw2;t.height=bh;const q=t.getContext('2d');q.drawImage(BATIMG,0,0,bw2,bh);q.globalCompositeOperation='source-in';q.fillStyle=col;q.fillRect(0,0,bw2,bh);return t};const draw=fill=>{const t=tb(fill);for(let i=0;i<5;i++)x.drawImage(t,tx+i*(bw2+gap),ty+4)};
@@ -638,6 +667,7 @@ const onAct=async e=>{const b=e.target.closest('[data-act]');if(!b)return;const 
  else if(a==='shelf'){shelf=b.dataset.s;shelfQ='';render()}
  else if(a==='about')openAbout();
  else if(a==='pubgo'){shelf='pub';if(location.hash==='#shelves')render();else location.hash='shelves'}
+ else if(a==='pubv')openPubVerdict(+b.dataset.ix);
  else if(a==='grab'){const p=PUB.items&&PUB.items[+b.dataset.ix];if(p){S.items.push({id:uid(),added:today(),title:p.t,creator:p.c||'',format:FMT[p.f]?p.f:'book',shelf:'tbr',cover:null,finished:null,rating:null,review:'',verdict:null,from:'batcavebooks'});save();render();toast('Added to your TBR')}}
  else if(a==='start'&&it){it.shelf='reading';it.started=today();save();render();toast('On the go')}
  else if(a==='finish'&&it)openFinish(it);
@@ -654,13 +684,15 @@ app.addEventListener('click',onAct);
 dlg.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!dlg.contains(b))return;dlg.close();onAct(e)});
 app.addEventListener('input',e=>{if(e.target.id==='sq2'){shelfQ=e.target.value;const sb=document.getElementById('shelfBody');if(sb)sb.innerHTML=shelfBody()}});
 (async()=>{try{
+ fetch('reads.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{PUBR={items:(Array.isArray(j.items)?j.items:[]).filter(x=>x&&x.title).sort((a,b)=>String(b.finished||'').localeCompare(String(a.finished||''))),state:'ok'};render()}).catch(()=>{PUBR={items:[],state:'ok'};render()});
  const r=await fetch('tbr.json',{cache:'no-cache'});if(!r.ok)throw 0;const raw=await r.json();
  const arr=Array.isArray(raw.items)?raw.items:[];
  PUB={items:arr.map(x=>({t:String(x.title||'').trim(),c:String(x.author||''),f:FMT[x.format]?x.format:'book'})).filter(x=>x.t),state:'ok',updated:typeof raw.updated==='string'?raw.updated:''};
 }catch(e){PUB.state='nodb'}
  if((location.hash.slice(1)||'month')==='shelves'||!S.items.length)render()})();
 addEventListener('hashchange',render);
-if(!S.seenIntro){S.seenIntro=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}setTimeout(()=>openAbout(true),400)}
+if(location.hash==='#import-reads'){S.seenIntro=1;setTimeout(importReads,500)}
+else if(!S.seenIntro){S.seenIntro=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}setTimeout(()=>openAbout(true),400)}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 render();
