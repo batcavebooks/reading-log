@@ -40,6 +40,16 @@ h1{font-size:clamp(26px,7.5vw,34px)}h2{font-size:26px;margin:28px 0 10px}
 .note .coffee{display:inline;text-decoration:underline;font-weight:600}
 .tipband{display:grid;gap:10px;margin-top:22px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card)}.tipband span{color:var(--dim);font-size:14px}
 .tipband .coffee{display:grid;place-items:center;min-height:44px;border:1px solid var(--sig);border-radius:12px;text-decoration:none}
+.about{gap:14px!important}
+.ab-hero{display:grid;justify-items:center;gap:6px;padding-top:6px}.ab-hero img{width:min(220px,60%);height:auto;mix-blend-mode:lighten}.ab-hero:focus{outline:none}
+.ab-kicker{margin:0;color:var(--dim);font-size:14px}
+.ab-title{font-size:clamp(30px,8vw,40px);text-align:center;margin:4px 0 0;color:var(--ink)}
+.ab-lede{margin:0;text-align:center;font-size:17px;color:#cccccc}
+.ab-steps{list-style:none;margin:4px 0;padding:0;display:grid;gap:10px;counter-reset:s}
+.ab-steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:2px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.ab-steps li::before{content:counter(s);grid-row:1/3;width:36px;height:36px;border-radius:18px;display:grid;place-items:center;background:var(--sig);color:#0a0a0a;font-family:"Bebas Neue",sans-serif;font-size:22px}
+.ab-steps b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:22px;color:var(--sig)}.ab-steps span{font-size:15px;color:var(--dim)}
+.ab-sec{border-top:1px solid var(--line);padding-top:10px}.ab-sec h3{font-size:22px;color:var(--sig);margin:0 0 4px}.ab-sec p{margin:0 0 6px;font-size:15px}
 .ser{border-top:1px solid var(--line);padding-top:10px}.ser b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:22px;color:var(--sig);display:block}.ser p{margin:0;font-size:15px}
 button,select,input,textarea{font:inherit;color:inherit}
 button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 16px;cursor:pointer}
@@ -212,9 +222,9 @@ function yPace(y,n,g){const now=new Date();
  if(y>now.getFullYear())return{t:'future',h:`${y} hasn’t started yet.`,s:'Set the goal now. Future you will thank you.'};
  const jan=new Date(y,0,1),sn=new Date(S.since+'T00:00:00'),start=sn>jan?sn:jan,end=new Date(y+1,0,1),f=Math.max(0,(now-start)/(end-start)),exp=g*f,need=g-n,mLeft=Math.max(1,12-now.getMonth());
  const ahead=Math.floor(n-exp);if((now-start)<14*864e5&&n<exp)return{t:'on',h:'Fresh start.',s:`${need} to go this year. The cave’s open — log your first verdict.`};
- if(n>=exp)return{t:'on',h:ahead>=1?`${ahead} ahead of pace.`:'On pace.',s:`${need} to go. Keep the cave quiet.`};
+ if(n>=Math.floor(exp))return{t:'on',h:ahead>=1?`${ahead} ahead of pace.`:'On pace.',s:`${need} to go. Keep the cave quiet.`};
  const perM=Math.ceil(need/mLeft);
- return{t:'behind',h:`${Math.ceil(exp-n)} behind pace.`,s:`${need} to go with ${mLeft} month${mLeft===1?'':'s'} left. ${perM} a month gets you there.`}}
+ return{t:'behind',h:`${Math.floor(exp)-n} behind pace.`,s:`${need} to go with ${mLeft} month${mLeft===1?'':'s'} left. ${perM} a month gets you there.`}}
 function ring(p,label,id){const C=2*Math.PI*120;return `<svg viewBox="0 0 300 300" role="img" aria-label="${label}">
   <defs><radialGradient id="lit${id}"><stop offset="0" stop-color="#fbe7a6"/><stop offset=".7" stop-color="#f0c040"/><stop offset="1" stop-color="#a8862c"/></radialGradient><filter id="bl${id}"><feGaussianBlur stdDeviation="14"/></filter></defs>
   <circle class="glow" cx="150" cy="150" r="128" fill="#f0c040" filter="url(#bl${id})" opacity="${(p*.45).toFixed(2)}"/>
@@ -237,9 +247,10 @@ function vPub(){
  else body=PUB.items.map((p,ix)=>{const has=mine.has(p.t.trim().toLowerCase());return `<article class="otg sm">${cover({title:p.t})}<div class="meta"><h3>${esc(p.t)}</h3><div class="by">${esc(p.c||'Unknown creator')}</div><span class="tag">${esc(FMT[p.f]||'Book')}</span>${OWNER?'':`<div class="acts">${has?'<span class="tag" style="color:var(--sig);border-color:var(--sig)">On your shelves</span>':`<button class="pri" data-act="grab" data-ix="${ix}">Add to my TBR</button>`}</div>`}</div></article>`}).join('');
  return `<section class="intro"><h3>Welcome to the Batcave</h3><p>Batman, comics and literary fiction. No romantasy. Every book gets The Visual Verdict: no jury, no appeal.</p><div class="follow"><a href="${IG}" target="_blank" rel="noopener">Instagram</a><a href="${TT}" target="_blank" rel="noopener">TikTok</a><button data-act="about">More about the Batcave</button></div></section><p class="note" style="margin:14px 0 10px">${OWNER?'This is what followers see. It updates from your TBR shelf automatically.':'What’s next in the Batcave. Add anything that catches your eye to your own TBR.'}${PUB.updated?' Updated '+esc(PUB.updated)+'.':''}</p><div class="list">${body}</div>`}
 const finishedIn=k=>S.items.filter(i=>i.shelf==='read'&&(i.finished||'').startsWith(k)).sort((a,b)=>(b.finished||'').localeCompare(a.finished||''));
+window.covErr=im=>{const d=im.parentNode;if(!d)return;const h=+im.dataset.h||0;d.style.background=`linear-gradient(160deg,hsl(${h} 45% 32%),hsl(${(h+40)%360} 50% 14%))`;d.textContent=im.dataset.t||''};
 const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
 const okSrc=u=>typeof u==='string'&&(u.startsWith('data:image/')||u.startsWith('https://'));
-const cover=i=>okSrc(i.cover)?`<div class="cov" aria-hidden="true"><img src="${esc(i.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>`:`<div class="cov" aria-hidden="true" style="background:linear-gradient(160deg,hsl(${hue(i.title)} 45% 32%),hsl(${(hue(i.title)+40)%360} 50% 14%))">${esc(i.title.slice(0,40))}</div>`;
+const cover=i=>okSrc(i.cover)?`<div class="cov" aria-hidden="true"><img src="${esc(i.cover)}" alt="" loading="lazy" data-t="${esc(i.title.slice(0,40))}" data-h="${hue(i.title)}" onerror="covErr(this)"></div>`:`<div class="cov" aria-hidden="true" style="background:linear-gradient(160deg,hsl(${hue(i.title)} 45% 32%),hsl(${(hue(i.title)+40)%360} 50% 14%))">${esc(i.title.slice(0,40))}</div>`;
 const bats=(n,sz=22)=>{const row=c=>[1,2,3,4,5].map(()=>`<i class="batic${c?' on':''}" style="width:${sz}px"></i>`).join('');return `<span class="bats" role="img" aria-label="Bat-Rating ${fmtN(n)} of 5">${row(0)}<span class="ov" style="width:${(n/5*100).toFixed(1)}%">${row(1)}</span></span>`};
 function streak(){let d=new Date(),n=0,first=true;for(let i=0;i<120;i++){const k=mk(d.getFullYear(),d.getMonth()),c=finishedIn(k).filter(isBook).length;if(c>=goalFor(k))n++;else if(!first)break;first=false;d.setMonth(d.getMonth()-1)}return n}
 function itemCard(i){
@@ -254,24 +265,38 @@ const IG='https://www.instagram.com/batcavebooks/',TT='https://www.tiktok.com/@b
 const BMC='https://buymeacoffee.com/batcavebooks';
 const coffee=(t='Buy me a coffee')=>`<a class="coffee" href="${BMC}" target="_blank" rel="noopener">☕ ${t}</a>`;
 const follow=`<div class="follow"><a href="${IG}" target="_blank" rel="noopener">Instagram</a><a href="${TT}" target="_blank" rel="noopener">TikTok</a>${coffee()}</div>`;
-function openAbout(){
- dlg.innerHTML=`<form method="dialog"><h2 style="margin:0">About Batcave Books</h2>
- <p style="margin:0">Batman, comics, graphic novels and literary fiction. No romantasy. Plenty of Batman. Every read gets a verdict, and the verdict is final.</p>
- <div class="ser"><b>The Visual Verdict</b><p>Reviews graphed scene by scene, across three acts and up to four categories, ending in a Bat-Rating.</p></div>
- <div class="ser"><b>The First Line</b><p>A comic’s opening line next to a novel’s, and the trick they share.</p></div>
- <div class="ser"><b>Batman Taught Me</b><p>Life and writing lessons pulled from specific Batman stories.</p></div>
- <div class="ser"><b>The Bat-Rating</b><p>Out of five Batarangs, in quarter steps. No jury. No appeal. Just the verdict.</p></div>
- <div class="ser"><b>This app</b><p>Log your own reads, set a monthly goal and share your own verdict cards. Grab books from the Batcave TBR in Shelves. Everything you log stays on your phone.</p></div>
- <div class="ser"><b>Keep the Batcave lit</b><p>The app is free, with no ads and no tracking. If it earns a spot on your home screen, a coffee keeps the lights on and the reviews coming.</p></div>
+function openAbout(first){
+ const inst=location.hostname.endsWith('github.io')?`<div class="ab-sec"><h3>Put it on your home screen</h3>
+  <p><b>Android:</b> Chrome → ⋮ → <b>Add to home screen</b>.</p>
+  <p><b>iPhone:</b> Safari → Share → <b>Add to Home Screen</b>. Install first, then log, because iPhone keeps the home-screen app’s books separate from Safari’s.</p></div>`:'';
+ dlg.innerHTML=`<form method="dialog" class="about">
+ <div class="ab-hero" tabindex="-1" autofocus><img src="${LOGO}" alt="Batcave Books"><p class="ab-kicker">The reading log from @batcavebooks</p></div>
+ <h2 class="ab-title">Every book gets a verdict.</h2>
+ <p class="ab-lede">Batman, comics and literary fiction, judged act by act. This is the log I keep score in. Now it’s yours.</p>
+ <ol class="ab-steps">
+  <li><b>Log it.</b><span>Search any book, trade or issue and put it on a shelf: TBR, Reading or Read.</span></li>
+  <li><b>Judge it.</b><span>Run The Visual Verdict: up to four categories, five beats across three acts, then a Bat-Rating out of five.</span></li>
+  <li><b>Share it.</b><span>Every verdict becomes a card for Instagram, TikTok or WhatsApp.</span></li>
+ </ol>
+ <div class="ab-sec"><h3>House rules</h3><p>Plenty of Batman. No romantasy. No jury, no appeal. The verdict is final.</p></div>
+ <div class="ab-sec"><h3>From the Batcave</h3>
+  <p><b>The Visual Verdict:</b> reviews graphed scene by scene.</p>
+  <p><b>The First Line:</b> a comic’s opening line beside a novel’s, and the trick they share.</p>
+  <p><b>Batman Taught Me:</b> life lessons from specific Batman stories.</p>
+  <p>Check the <b>Batcave TBR</b> in Shelves to see what I’m reading next.</p></div>
+ ${inst}
+ <div class="ab-sec"><h3>Your books stay yours</h3><p>No account, no ads, no tracking. Everything you log stays on your phone. Copy a backup from Recap now and then.</p></div>
+ <div class="ab-sec"><h3>Keep the Batcave lit</h3><p>Free, and built by one bloke in a cave. If it earns a spot on your home screen, a coffee keeps the reviews coming.</p></div>
  ${follow}
- <div class="dact"><button value="cancel">Close</button></div></form>`;
+ <div class="dact"><button value="cancel" class="${first?'pri':''}">${first?'Open the cave':'Close'}</button></div></form>`;
  dlg.showModal()}
 function pace(k,books,g){
  const now=new Date(),isNow=k===mk(now.getFullYear(),now.getMonth()),D=new Date(view.y,view.m+1,0).getDate();
  if(books>=g)return{t:'lit',h:'Signal’s lit.',s:books>g?`Goal smashed by ${books-g}. Show-off.`:'Goal hit. Anything else is a bonus round.'};
  if(!isNow)return k<mk(now.getFullYear(),now.getMonth())?{t:'past',h:'The signal stayed dim.',s:`${books} of ${g}. Gotham survived. Just.`}:{t:'future',h:'This month hasn’t happened yet.',s:'Set the goal now. Future you will thank you.'};
- const d=now.getDate(),left=D-d+1,need=g-books,exp=g*d/D;
- if(books>=exp)return{t:'on',h:'On pace.',s:`${need} to go, ${left} day${left===1?'':'s'} left. Keep the cave quiet.`};
+ const d=now.getDate(),left=D-d+1,need=g-books,sn=new Date((S.since||today())+'T00:00:00'),ms=new Date(view.y,view.m,1),st=sn>ms?sn:ms,span=Math.max(1,(new Date(view.y,view.m+1,1)-st)/864e5),exp=g*Math.max(0,(now-st)/864e5)/span;
+ if((now-sn)<14*864e5&&books<g)return{t:'on',h:'Fresh start.',s:`${need} to go, ${left} day${left===1?'':'s'} left. Log your first verdict.`};
+ if(books>=Math.floor(exp))return{t:'on',h:'On pace.',s:`${need} to go, ${left} day${left===1?'':'s'} left. Keep the cave quiet.`};
  const every=left/need;
  return{t:'behind',h:'Behind pace.',s:every<1?`${need} book${need===1?'':'s'} in ${left} day${left===1?'':'s'}. Bold. Very bold.`:every<2?`${need} to go in ${left} days. Basically a book a day. Clear your schedule.`:`${need} to go in ${left} days. One every ${Math.floor(every)} days gets you there.`};
 }
@@ -635,6 +660,7 @@ app.addEventListener('input',e=>{if(e.target.id==='sq2'){shelfQ=e.target.value;c
 }catch(e){PUB.state='nodb'}
  if((location.hash.slice(1)||'month')==='shelves'||!S.items.length)render()})();
 addEventListener('hashchange',render);
+if(!S.seenIntro){S.seenIntro=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}setTimeout(()=>openAbout(true),400)}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 render();
