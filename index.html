@@ -220,6 +220,16 @@ const save=()=>{try{S.dirty=(S.dirty||0)+1;localStorage.setItem(KEY,JSON.stringi
 let view={y:new Date().getFullYear(),m:new Date().getMonth()},shelf='reading',recapURL=null,recapBlob=null;
 const app=document.getElementById('app'),dlg=document.getElementById('dlg');
 const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2200)};
+/* ---------- cave sounds + buzz (synthesised, no audio files) ---------- */
+let AC=null;
+const actx=()=>{try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}};
+function noise(a,dur){const b=a.createBuffer(1,Math.ceil(a.sampleRate*dur),a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=a.createBufferSource();s.buffer=b;return s}
+const SFX={
+ log(a,t){const s=noise(a,.22),f=a.createBiquadFilter(),g=a.createGain();f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(3800,t+.18);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+.2);s.connect(f);f.connect(g);g.connect(a.destination);s.start(t);s.stop(t+.22)},
+ verdict(a,t){for(let i=0;i<4;i++){const u=t+i*.075,s=noise(a,.07),f=a.createBiquadFilter(),g=a.createGain();f.type='lowpass';f.frequency.value=1400-i*150;g.gain.setValueAtTime(0,u);g.gain.linearRampToValueAtTime(.5-i*.08,u+.012);g.gain.exponentialRampToValueAtTime(.001,u+.065);s.connect(f);f.connect(g);g.connect(a.destination);s.start(u);s.stop(u+.07)}},
+ goal(a,t){const m=a.createGain();m.gain.setValueAtTime(0,t);m.gain.linearRampToValueAtTime(.28,t+.35);m.gain.setValueAtTime(.28,t+.9);m.gain.exponentialRampToValueAtTime(.001,t+1.8);m.connect(a.destination);[[98,'sine',.5],[147,'sine',.5],[196,'triangle',.25]].forEach(([fr,ty,v])=>{const o=a.createOscillator(),g=a.createGain();o.type=ty;o.frequency.setValueAtTime(fr*.97,t);o.frequency.linearRampToValueAtTime(fr,t+.4);g.gain.value=v;o.connect(g);g.connect(m);o.start(t);o.stop(t+1.85)});const o=a.createOscillator(),g=a.createGain();o.frequency.value=784;g.gain.setValueAtTime(0,t+.3);g.gain.linearRampToValueAtTime(.06,t+.5);g.gain.exponentialRampToValueAtTime(.001,t+1.4);o.connect(g);g.connect(a.destination);o.start(t+.3);o.stop(t+1.45)}};
+const BUZZ={log:[15],verdict:[25,50,25],goal:[70,60,70,60,220]};
+function fx(k){if(S.buzz!==false&&navigator.vibrate){try{navigator.vibrate(BUZZ[k])}catch(e){}}if(S.sound){const a=actx();if(a)try{SFX[k](a,a.currentTime+.02)}catch(e){}}}
 S.yearGoals=S.yearGoals||{};if(!S.since){const first=S.items.map(i=>i.added).filter(Boolean).sort()[0];S.since=first||today();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}if(S.defaultGoal!==undefined){if(S.defaultGoal!==4&&S.monthDefault===undefined)S.monthDefault=S.defaultGoal;delete S.defaultGoal}
 const YEAR_DEFAULT=24;
 const yearGoal=y=>S.yearGoals[y]??S.yearDefault??YEAR_DEFAULT;
@@ -304,10 +314,11 @@ const IG='https://www.instagram.com/batcavebooks/',TT='https://www.tiktok.com/@b
 const BMC='https://buymeacoffee.com/batcavebooks';
 const coffee=(t='Buy me a coffee')=>`<a class="coffee" href="${BMC}" target="_blank" rel="noopener">☕ ${t}</a>`;
 const follow=`<div class="follow"><a href="${IG}" target="_blank" rel="noopener">Instagram</a><a href="${TT}" target="_blank" rel="noopener">TikTok</a>${coffee()}</div>`;
-const APP_VER='1.7';
+const APP_VER='1.8';
 const TAGS='#BatcaveBooks #VisualVerdict #ABatcaveBooksFormat';
 const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const NOTES=[
+ ['1.8','4 Dec 2026',['Cave sounds: a buzz when you log a book, close a case or hit your goal.','Optional sounds: a page flip, a wing flutter and a signal hum. Switch them on in About.']],
  ['1.7','3 Dec 2026',['New DNF shelf. Tap DNF on any book you’re giving up on and it gets stamped BAT-DNF’d. “Give it another go” puts it back on Reading.','Quick verdict: just a Bat-Rating and a line when you don’t want to draw the graph.','Reading progress: log your page or % on anything you’re reading.','Bring your books over from Goodreads or StoyGraph.'.replace('Stoy','Story'),'Backups are now a file you can save, with a nudge when you’re overdue.','A prompt at the start of each month to share last month’s recap.','Anonymous visit counts, so I know the app’s being used. No names, no books, no cookies. Your log never leaves your phone.','“vs the Batcave”: compare your verdict with mine on any book I’ve reviewed.']],
  ['1.6','3 Dec 2026',['Tapping Month jumps you back to this month.','Missing covers now load by themselves in the background.']],
  ['1.5','3 Dec 2026',['Covers are found automatically for the Batcave verdicts and TBR.','New “Find covers” button on your shelves.']],
@@ -343,11 +354,18 @@ function openAbout(first){
   <p>Check the <b>Batcave TBR</b> in Shelves to see what I’m reading next.</p></div>
  ${inst}
  <div class="ab-sec"><h3>Your books stay yours</h3><p>No account, no ads, no tracking. Everything you log stays on your phone. Copy a backup from Recap now and then.</p></div>
+ <div class="ab-sec"><h3>Cave sounds</h3><p>A quick buzz when you log a book, close a case or light the signal.</p>
+  <label style="display:flex;align-items:center;gap:10px;color:var(--ink)"><input type="checkbox" id="tgb" style="width:22px;min-height:22px"${S.buzz!==false?' checked':''}> Vibration</label>
+  <label style="display:flex;align-items:center;gap:10px;color:var(--ink)"><input type="checkbox" id="tgs" style="width:22px;min-height:22px"${S.sound?' checked':''}> Sounds <span class="note">(uses media volume, so they play on silent)</span></label>
+  <button type="button" class="ghost" id="tst" style="margin-top:6px">Test the signal</button></div>
  <div class="ab-sec"><h3>Keep the Batcave lit</h3><p>Free, and built by one bloke in a cave. If it earns a spot on your home screen, a coffee keeps the reviews coming.</p></div>
  ${follow}
  <button type="button" class="linkbtn" id="pn">Patch notes · v${APP_VER}</button>
  <div class="dact"><button value="cancel" class="${first?'pri':''}">${first?'Open the cave':'Close'}</button></div></form>`;
  dlg.querySelector('#pn').onclick=openNotes;
+ dlg.querySelector('#tgb').onchange=e=>{S.buzz=e.target.checked;save();if(S.buzz)fx('verdict')};
+ dlg.querySelector('#tgs').onchange=e=>{S.sound=e.target.checked;save();if(S.sound)fx('log')};
+ dlg.querySelector('#tst').onclick=()=>{if(S.buzz===false&&!S.sound){toast('Vibration and sounds are both off');return}fx('goal')};
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 function pace(k,books,g){
  const now=new Date(),isNow=k===mk(now.getFullYear(),now.getMonth()),D=new Date(view.y,view.m+1,0).getDate();
@@ -401,7 +419,7 @@ function covPrompt(){const m=S.items.filter(i=>i.shelf===shelf&&!okSrc(i.cover))
 function shelfBody(){
  const q=shelfQ.trim().toLowerCase(),key=i=>shelf==='read'?(i.finished||i.added||''):shelf==='dnf'?(i.dnf||i.added||''):(i.added||'');
  let its=S.items.filter(i=>i.shelf===shelf).filter(i=>!q||(i.title+' '+(i.creator||'')).toLowerCase().includes(q)).sort((a,b)=>key(b).localeCompare(key(a)));
- if(!its.length)return `<div class="empty">${q?`No case files match “${esc(shelfQ)}”.`:shelf==='dnf'?'Nothing abandoned. Yet. No shame in the cave if you do.':shelf==='tbr'?'No TBR pile? Who are you?':shelf==='reading'?'Nothing on the go. Pick something from the TBR.':'No closed cases yet.'}</div>`;
+ if(!its.length)return `<div class="empty">${q?`No case files match “${esc(shelfQ)}”.`:shelf==='dnf'?'Nothing abandoned. Yet. No shame in the cave.':shelf==='tbr'?'No TBR pile? Who are you?':shelf==='reading'?'Nothing on the go. Pick something from the TBR.':'No closed cases yet.'}</div>`;
  if(shelf!=='read'||q)return renderGroup(its);
  const years=new Map();its.forEach(i=>{const k=key(i),y=k.slice(0,4)||'Undated',m=k.slice(0,7);if(!years.has(y))years.set(y,new Map());const ym=years.get(y);if(!ym.has(m))ym.set(m,[]);ym.get(m).push(i)});
  return [...years].map(([y,ms])=>{const n=[...ms.values()].reduce((t,a)=>t+a.length,0),open=openYears.has(y);
@@ -545,7 +563,7 @@ function openForm(it){
  const d=dlg.querySelector('#del');if(d)d.onclick=()=>{S.items=S.items.filter(i=>i.id!==it.id);save();dlg.close();render();toast('Deleted')};
  f.onsubmit=e=>{if(e.submitter&&e.submitter.value!=='ok')return;const t=f.title.value.trim();if(!t){e.preventDefault();return}
   const o=n?{id:uid(),added:today()}:S.items.find(i=>i.id===it.id);Object.assign(o,{title:t,creator:f.creator.value.trim(),format:f.format.value,shelf:f.shelf.value,cover:cov});if(pg0)o.pages=pg0;
-  if(o.shelf==='read'&&!o.finished)o.finished=today();if(n)S.items.push(o);save();render();
+  if(o.shelf==='read'&&!o.finished)o.finished=today();if(n)S.items.push(o);save();render();if(n)fx('log');
   if(n&&o.shelf==='read')setTimeout(()=>openFinish(o),50);else toast(n?'Logged':'Saved')};
  dlg.showModal();
 }
@@ -588,7 +606,11 @@ function openFinish(it){
  gw.onpointerdown=e=>{if(!v.lines[act])return;e.preventDefault();drag=-1;try{gw.setPointerCapture(e.pointerId)}catch(x){}setFrom(e)};
  gw.onpointermove=e=>{if(drag>=0)setFrom(e)};gw.onpointerup=gw.onpointercancel=()=>{drag=-1};
  $('#rm').onclick=()=>{r=r?Math.max(1,r-.25):3;drawR()};$('#rp').onclick=()=>{r=r?Math.min(5,r+.25):3;drawR()};
- f.onsubmit=e=>{if(e.submitter&&e.submitter.value!=='ok')return;const q=mode==='quick';if(!q&&v.lines.length)S.lastCats=v.lines.map(l=>l.name);delete it.metrics;Object.assign(it,{shelf:'read',verdict:q?(hasV(it)?it.verdict:null):(v.lines.length?v:null),rating:r||null,finished:f.d.value||today(),review:f.rev.value.trim()});save();render();toast(r?`${fmtN(r)} Batarangs. Case closed.`:'Case closed')};
+ f.onsubmit=e=>{if(e.submitter&&e.submitter.value!=='ok')return;const q=mode==='quick';if(!q&&v.lines.length)S.lastCats=v.lines.map(l=>l.name);delete it.metrics;
+  const was=it.shelf==='read'&&(hasV(it)||it.rating),fd=f.d.value||today(),mk2=fd.slice(0,7),yy=+fd.slice(0,4),cnt=x=>[S.items.filter(i=>i!==x&&i.shelf==='read'&&isBook(i)&&(i.finished||'').startsWith(mk2)).length,S.items.filter(i=>i!==x&&i.shelf==='read'&&isBook(i)&&(i.finished||'').startsWith(yy+'-')).length],[m0,y0]=cnt(it);
+  Object.assign(it,{shelf:'read',verdict:q?(hasV(it)?it.verdict:null):(v.lines.length?v:null),rating:r||null,finished:fd,review:f.rev.value.trim()});save();
+  const [m1,y1]=cnt(null),hm=!was&&isBook(it)&&m0<goalFor(mk2)&&m1>=goalFor(mk2),hy=!was&&isBook(it)&&y0<yearGoal(yy)&&y1>=yearGoal(yy);
+  render();fx(hm||hy?'goal':'verdict');toast(hy?`Year goal hit. The signal’s lit.`:hm?`Signal’s lit. ${MONTHS[+mk2.slice(5,7)-1]} goal hit.`:r?`${fmtN(r)} Batarangs. Case closed.`:'Case closed')};
  dlg.showModal();
 }
 function openYearGoal(){
