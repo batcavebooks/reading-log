@@ -283,10 +283,10 @@ function openPubVerdict(ix){const r=PUBR.items[ix];if(!r)return;const it=pubItem
  dlg.querySelector('#ps').onclick=async()=>{toast('Drawing the verdict…');const bl=await verdictCard(it);if(!bl){toast('Couldn’t draw the card');return}dlg.close();openShare({blob:bl,cap:vCaption(it),slug:it.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40),head:'Share the verdict',preview:URL.createObjectURL(bl)})};
  dlg.showModal()}
 async function importReads(){try{const r=await fetch('reads.json',{cache:'no-cache'});if(!r.ok)throw 0;const raw=await r.json();const its=(raw.items||[]).map(pubItem);
- dlg.innerHTML=`<form method="dialog" id="f"><h2 style="margin:0">Add the Batcave verdicts to your log?</h2><p style="margin:0">${its.length} books, with their dates, Bat-Ratings, reviews and graphs, go onto your Read shelf. Books already there are skipped.</p><div class="dact"><button value="cancel">Not now</button><button class="pri" value="ok">Add ${its.length} books</button></div></form>`;
- dlg.querySelector('#f').onsubmit=e=>{if(e.submitter&&e.submitter.value!=='ok')return;const key=i=>String(i.title||'').trim().toLowerCase()+'|'+(i.finished||'');const have=new Set(S.items.map(key));let n=0;
-  its.forEach(i=>{if(have.has(key(i)))return;S.items.push(Object.assign({id:uid(),added:i.finished||today(),shelf:'read'},i));n++});setTimeout(()=>fillMyCovers(null),800);
-  const first=its.map(i=>i.finished).filter(Boolean).sort()[0];if(first&&(!S.since||first<S.since))S.since=first;save();render();toast(`${n} verdict${n===1?'':'s'} added to your log`)};
+ dlg.innerHTML=`<form method="dialog" id="f"><h2 style="margin:0">Add the Batcave verdicts to your log?</h2><p style="margin:0">${its.length} books, with their dates, Bat-Ratings, reviews and graphs, go onto your Read shelf. Books already there are skipped (their finish dates are updated to match).</p><div class="dact"><button value="cancel">Not now</button><button class="pri" value="ok">Add ${its.length} books</button></div></form>`;
+ dlg.querySelector('#f').onsubmit=e=>{if(e.submitter&&e.submitter.value!=='ok')return;const tk=i=>String(i.title||'').trim().toLowerCase();let n=0,m=0;
+  its.forEach(i=>{const old=S.items.find(o=>o.shelf==='read'&&tk(o)===tk(i));if(old){if(i.finished&&old.finished!==i.finished){old.finished=i.finished;m++}return}S.items.push(Object.assign({id:uid(),added:i.finished||today(),shelf:'read'},i));n++});setTimeout(()=>fillMyCovers(null),800);
+  const first=its.map(i=>i.finished).filter(Boolean).sort()[0];if(first&&(!S.since||first<S.since))S.since=first;save();render();toast(`${n} verdict${n===1?'':'s'} added to your log`+(m?`, ${m} date${m===1?'':'s'} fixed`:''))};
  history.replaceState(null,'',location.pathname);dlg.showModal()}catch(e){toast('Couldn’t load reads.json')}}
 let PUB={items:null,state:'loading',updated:''},OWNER=false,DB=null,pubT=null,lastPub=null;
 const pubList=()=>S.items.filter(i=>i.shelf==='tbr').sort((a,b)=>(a.added||'').localeCompare(b.added||'')).map(i=>({t:i.title,c:i.creator||'',f:i.format,a:i.added||''}));
@@ -325,10 +325,11 @@ const IG='https://www.instagram.com/batcavebooks/',TT='https://www.tiktok.com/@b
 const BMC='https://buymeacoffee.com/batcavebooks';
 const coffee=(t='Buy me a coffee')=>`<a class="coffee" href="${BMC}" target="_blank" rel="noopener">☕ ${t}</a>`;
 const follow=`<div class="follow"><a href="${IG}" target="_blank" rel="noopener">Instagram</a><a href="${TT}" target="_blank" rel="noopener">TikTok</a>${coffee()}</div>`;
-const APP_VER='1.10';
+const APP_VER='1.11';
 const TAGS='#BatcaveBooks #VisualVerdict #ABatcaveBooksFormat';
 const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const NOTES=[
+ ['1.11','7 Dec 2026',['30 new Batcave verdicts: the rest of my 2026 reading plus my 2025 reads, from The Other Valley to The Van.','Fixed finish dates on the 2025 verdicts.']],
  ['1.10','6 Dec 2026',['Anonymous weekly count: the app tells the Batcave “someone came back this week”, with no names and no books. Your log never leaves your phone.','Case files: a card pops up for your first book, your first verdict, and the first book you and the Batcave have both judged.','Smarter matching with the Batcave’s verdicts: subtitles, “The” and small typos no longer get in the way.']],
  ['1.9','5 Dec 2026',['Finished something by mistake? Tap “Not finished” on any Read book to put it back on Reading. Your verdict stays for when you really close the case.','Page counts now come through when you add a book from search, and Update progress fills in the total for books that were missing one.']],
  ['1.8','4 Dec 2026',['Cave sounds: a buzz when you log a book, close a case or hit your goal.','Optional sounds: a page flip, a wing flutter and a signal hum. Switch them on in About.']],
