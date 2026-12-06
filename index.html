@@ -301,7 +301,7 @@ function itemCard(i){
  if(i.shelf==='tbr')a.push(`<button data-act="start" data-id="${i.id}">Start reading</button>`);
  if(i.shelf==='dnf')a.push(`<button data-act="again" data-id="${i.id}">Give it another go</button>`);
  if(i.shelf==='reading'||i.shelf==='tbr')a.push(`<button class="pri" data-act="finish" data-id="${i.id}">Finished it</button>`,`<button class="ghost" data-act="dnf" data-id="${i.id}">DNF</button>`);
- if(i.shelf==='read')a.push(`<button class="pri" data-act="vshare" data-id="${i.id}">Share verdict</button>`,`<button data-act="finish" data-id="${i.id}">Edit verdict</button>`);
+ if(i.shelf==='read')a.push(`<button class="pri" data-act="vshare" data-id="${i.id}">Share verdict</button>`,`<button data-act="finish" data-id="${i.id}">Edit verdict</button>`,`<button class="ghost" data-act="unfin" data-id="${i.id}">Not finished</button>`);
  if(i.shelf==='reading')a.push(`<button data-act="prog" data-id="${i.id}">Update progress</button>`);
  if(i.shelf==='read'&&(i.rating||hasV(i))&&pubMatch(i)>=0)a.push(`<button data-act="vs" data-id="${i.id}">vs the Batcave</button>`);
  a.push(`<button class="ghost" data-act="edit" data-id="${i.id}">Edit</button>`);
@@ -314,10 +314,11 @@ const IG='https://www.instagram.com/batcavebooks/',TT='https://www.tiktok.com/@b
 const BMC='https://buymeacoffee.com/batcavebooks';
 const coffee=(t='Buy me a coffee')=>`<a class="coffee" href="${BMC}" target="_blank" rel="noopener">☕ ${t}</a>`;
 const follow=`<div class="follow"><a href="${IG}" target="_blank" rel="noopener">Instagram</a><a href="${TT}" target="_blank" rel="noopener">TikTok</a>${coffee()}</div>`;
-const APP_VER='1.8';
+const APP_VER='1.9';
 const TAGS='#BatcaveBooks #VisualVerdict #ABatcaveBooksFormat';
 const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const NOTES=[
+ ['1.9','5 Dec 2026',['Finished something by mistake? Tap “Not finished” on any Read book to put it back on Reading. Your verdict stays for when you really close the case.','Page counts now come through when you add a book from search, and Update progress fills in the total for books that were missing one.']],
  ['1.8','4 Dec 2026',['Cave sounds: a buzz when you log a book, close a case or hit your goal.','Optional sounds: a page flip, a wing flutter and a signal hum. Switch them on in About.']],
  ['1.7','3 Dec 2026',['New DNF shelf. Tap DNF on any book you’re giving up on and it gets stamped BAT-DNF’d. “Give it another go” puts it back on Reading.','Quick verdict: just a Bat-Rating and a line when you don’t want to draw the graph.','Reading progress: log your page or % on anything you’re reading.','Bring your books over from Goodreads or StoyGraph.'.replace('Stoy','Story'),'Backups are now a file you can save, with a nudge when you’re overdue.','A prompt at the start of each month to share last month’s recap.','Anonymous visit counts, so I know the app’s being used. No names, no books, no cookies. Your log never leaves your phone.','“vs the Batcave”: compare your verdict with mine on any book I’ve reviewed.']],
  ['1.6','3 Dec 2026',['Tapping Month jumps you back to this month.','Missing covers now load by themselves in the background.']],
@@ -501,7 +502,7 @@ async function drawRecap(){
 const httpsify=u=>u?String(u).replace(/^http:/,'https:').replace('&edge=curl',''):null;
 async function searchBooks(q){
  const enc=encodeURIComponent(q),out=[],seen=new Set();
- const add=o=>{const key=(o.title+'|'+(o.creator||'')).toLowerCase();if(seen.has(key))return;seen.add(key);out.push(o)};
+ const add=o=>{if(!(o.pages>=10))o.pages=null;const key=(o.title+'|'+(o.creator||'')).toLowerCase();if(seen.has(key)){const ex=out.find(x=>(x.title+'|'+(x.creator||'')).toLowerCase()===key);if(ex){if(!ex.pages&&o.pages)ex.pages=o.pages;if(!ex.cover&&o.cover)ex.cover=o.cover}return}seen.add(key);out.push(o)};
  const [gb,ol]=await Promise.allSettled([
   fetch(`https://www.googleapis.com/books/v1/volumes?q=${enc}&maxResults=15&printType=books`).then(r=>r.ok?r.json():Promise.reject(r.status)),
   fetch(`https://openlibrary.org/search.json?q=${enc}&limit=12&fields=title,author_name,cover_i,subject,number_of_pages_median`).then(r=>r.ok?r.json():Promise.reject(r.status))]);
@@ -516,6 +517,7 @@ async function searchBooks(q){
 const CKEY='bcb-covers';let COV={};try{COV=JSON.parse(localStorage.getItem(CKEY)||'{}')}catch(e){}
 const ckey=(t,c)=>(String(t)+'|'+String(c||'')).toLowerCase();
 const norm=t=>String(t).toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/^(the|a|an) /,'').trim();
+async function findPages(title,creator){try{const r=await fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent((title+' '+(creator||'')).trim())}&limit=8&fields=title,number_of_pages_median`);if(!r.ok)return null;const d=await r.json(),want=norm(String(title).split(':')[0]);const h=(d.docs||[]).find(x=>x.number_of_pages_median>=10&&norm(String(x.title).split(':')[0])===want)||(d.docs||[]).find(x=>x.number_of_pages_median>=10&&norm(x.title).startsWith(want));return h?h.number_of_pages_median:null}catch(e){return null}}
 async function findCover(title,creator){
  const k=ckey(title,creator);if(COV[k]!==undefined)return COV[k];
  try{const r=await searchBooks(`${title} ${creator||''}`.trim());const want=norm(title).split(' ').slice(0,2).join(' ');
@@ -563,7 +565,7 @@ function openForm(it){
  const d=dlg.querySelector('#del');if(d)d.onclick=()=>{S.items=S.items.filter(i=>i.id!==it.id);save();dlg.close();render();toast('Deleted')};
  f.onsubmit=e=>{if(e.submitter&&e.submitter.value!=='ok')return;const t=f.title.value.trim();if(!t){e.preventDefault();return}
   const o=n?{id:uid(),added:today()}:S.items.find(i=>i.id===it.id);Object.assign(o,{title:t,creator:f.creator.value.trim(),format:f.format.value,shelf:f.shelf.value,cover:cov});if(pg0)o.pages=pg0;
-  if(o.shelf==='read'&&!o.finished)o.finished=today();if(n)S.items.push(o);save();render();if(n)fx('log');
+  if(!o.pages)findPages(o.title,o.creator).then(x=>{if(x&&!o.pages){o.pages=x;save()}});if(o.shelf==='read'&&!o.finished)o.finished=today();else if(o.shelf!=='read'&&o.finished)unfin(o);if(n)S.items.push(o);save();render();if(n)fx('log');
   if(n&&o.shelf==='read')setTimeout(()=>openFinish(o),50);else toast(n?'Logged':'Saved')};
  dlg.showModal();
 }
@@ -744,6 +746,7 @@ function openProg(it){const p=it.prog||{},of=p.of||it.pages||'';
  <label>Or just a percentage<input name="pc" type="number" inputmode="numeric" min="0" max="100" placeholder="%" value="${p.pct!=null?esc(p.pct):''}"></label><p class="note" id="st" style="margin:0"></p>
  <div class="dact"><button value="cancel" formnovalidate>Cancel</button><button class="pri" value="ok">Save</button></div></form>`;
  const f=dlg.querySelector('#f');f.pg.oninput=()=>{f.pc.value=''};f.pc.oninput=()=>{f.pg.value=''};
+ if(!of){f.of.placeholder='Finding…';findPages(it.title,it.creator).then(x=>{f.of.placeholder='';if(x&&!f.of.value){f.of.value=x;if(!it.pages){it.pages=x;save()}}})}
  f.onsubmit=e=>{if(e.submitter&&e.submitter.value!=='ok')return;const pg=parseInt(f.pg.value),o=parseInt(f.of.value),pc=parseInt(f.pc.value);
   if(o>0)it.pages=o;
   if(pc>=0)it.prog={pct:Math.min(100,pc)};else if(pg>=0&&o>0)it.prog={page:Math.min(pg,o),of:o};else if(pg>=0){e.preventDefault();dlg.querySelector('#st').textContent='Add the total pages too, or use a percentage.';return}else delete it.prog;
@@ -791,6 +794,11 @@ function openVs(it,ix){const p=pubItem(PUBR.items[ix]),d=(it.rating&&p.rating)?i
  ${p.review?`<p class="rev" style="margin:0">@batcavebooks: “${esc(p.review)}”</p>`:''}
  <div class="dact"><button value="cancel">Close</button></div></form>`;
  dlg.showModal();dlg.scrollTop=0}
+const unfin=o=>{delete o.finished;if((progPct(o)||0)>=100)delete o.prog};
+function openUnfinish(it){
+ dlg.innerHTML=`<form method="dialog" id="f"><h2 style="margin:0">Move back to Reading?</h2><p class="note" style="margin:0">“${esc(it.title)}” comes off your goal count. Your Bat-Rating and verdict stay put for when you really finish it.</p><div class="dact"><button value="cancel">Cancel</button><button class="pri" value="ok">Yes, not finished</button></div></form>`;
+ dlg.querySelector('#f').onsubmit=e=>{if(e.submitter&&e.submitter.value!=='ok')return;it.shelf='reading';unfin(it);if(!it.started)it.started=today();save();render();toast('Case reopened')};
+ if(!dlg.open)dlg.showModal()}
 function openWipe(){
  dlg.innerHTML=`<form method="dialog" id="f"><h2 style="margin:0">Clear everything?</h2><p class="note" style="margin:0">Every book, rating and review on this phone goes. There’s no undo unless you saved a backup.</p>
  <div class="dact"><button value="cancel">Keep it</button><button class="pri" value="ok" style="background:var(--red);border-color:var(--red);color:#fff">Clear it all</button></div></form>`;
@@ -829,6 +837,7 @@ const onAct=async e=>{const b=e.target.closest('[data-act]');if(!b)return;const 
  else if(a==='start'&&it){it.shelf='reading';it.started=today();save();render();toast('On the go')}
  else if(a==='finish'&&it)openFinish(it);
  else if(a==='edit'&&it)openForm(it);
+ else if(a==='unfin'&&it)openUnfinish(it);
  else if(a==='goal')openGoal();
  else if(a==='ygoal')openYearGoal();
  else if(a==='sample')sample();
