@@ -132,7 +132,9 @@ textarea{min-height:84px;resize:vertical}
 .vt{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}.vt button{min-height:38px;border:0;background:none;border-radius:9px;padding:0 10px;font-size:13px}.vt button[aria-pressed=true]{background:var(--sig);color:#0a0a0a;font-weight:700}
 @media(max-width:380px){.stool{grid-template-columns:minmax(0,1fr)}}
 .rows{display:grid;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
-.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:8px 12px;min-height:72px}.row:last-child{border-bottom:0}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:8px 12px;min-height:72px}
+form .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch;text-align:inherit;border-bottom:0;padding:0;min-height:0}
+.ab-vid{display:block;width:100%;max-width:420px;aspect-ratio:3/4;margin:4px auto 0;border-radius:14px;border:1px solid var(--line);background:#000}.row:last-child{border-bottom:0}
 .row .cov{width:44px;font-size:7px;padding:3px}.rt{display:grid;min-width:0}.rt b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rt span{font-size:13px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rr{display:flex;align-items:center;gap:6px;color:var(--sig)!important}
 .rg{width:84px}.rg .gmini{margin:0;max-width:84px}
 .yhead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;margin:14px 0 4px;text-align:left;font-family:"Bebas Neue",sans-serif;font-size:28px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:4px 2px}
@@ -325,10 +327,11 @@ const IG='https://www.instagram.com/batcavebooks/',TT='https://www.tiktok.com/@b
 const BMC='https://buymeacoffee.com/batcavebooks';
 const coffee=(t='Buy me a coffee')=>`<a class="coffee" href="${BMC}" target="_blank" rel="noopener">☕ ${t}</a>`;
 const follow=`<div class="follow"><a href="${IG}" target="_blank" rel="noopener">Instagram</a><a href="${TT}" target="_blank" rel="noopener">TikTok</a>${coffee()}</div>`;
-const APP_VER='1.11';
+const APP_VER='1.12';
 const TAGS='#BatcaveBooks #VisualVerdict #ABatcaveBooksFormat';
 const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const NOTES=[
+ ['1.12','7 Dec 2026',['New how-to video on the About page: every feature in 40 seconds.','The “Put it on your home screen” steps are back on the About page.','Fixed the squashed Page box in “Where are you up to?” and the blank Format box when you add a book.']],
  ['1.11','7 Dec 2026',['30 new Batcave verdicts: the rest of my 2026 reading plus my 2025 reads, from The Other Valley to The Van.','Fixed finish dates on the 2025 verdicts.']],
  ['1.10','6 Dec 2026',['Anonymous weekly count: the app tells the Batcave “someone came back this week”, with no names and no books. Your log never leaves your phone.','Case files: a card pops up for your first book, your first verdict, and the first book you and the Batcave have both judged.','Smarter matching with the Batcave’s verdicts: subtitles, “The” and small typos no longer get in the way.']],
  ['1.9','5 Dec 2026',['Finished something by mistake? Tap “Not finished” on any Read book to put it back on Reading. Your verdict stays for when you really close the case.','Page counts now come through when you add a book from search, and Update progress fills in the total for books that were missing one.']],
@@ -348,9 +351,10 @@ function openNotes(){
  dlg.querySelector('#nb').onclick=()=>openAbout();
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 function openAbout(first){
- const inst=location.hostname.endsWith('github.io')?`<div class="ab-sec"><h3>Put it on your home screen</h3>
+ const inst=/(^|\.)batcavebooks\.com$|github\.io$/.test(location.hostname)&&!matchMedia('(display-mode: standalone)').matches?`<div class="ab-sec"><h3>Put it on your home screen</h3>
   <p><b>Android:</b> Chrome → ⋮ → <b>Add to home screen</b>.</p>
   <p><b>iPhone:</b> Safari → Share → <b>Add to Home Screen</b>. Install first, then log, because iPhone keeps the home-screen app’s books separate from Safari’s.</p></div>`:'';
+ dlg.addEventListener('close',()=>dlg.querySelectorAll('video').forEach(v=>v.pause()),{once:true});
  dlg.innerHTML=`<form method="dialog" class="about">
  <div class="ab-hero" tabindex="-1" autofocus><img src="${LOGO}" alt="Batcave Books"><p class="ab-kicker">The reading log from @batcavebooks</p></div>
  <h2 class="ab-title">Every book gets a verdict.</h2>
@@ -360,6 +364,7 @@ function openAbout(first){
   <li><b>Judge it.</b><span>Run The Visual Verdict: up to four categories, five beats across three acts, then a Bat-Rating out of five.</span></li>
   <li><b>Share it.</b><span>Every verdict becomes a card for Instagram, TikTok or WhatsApp.</span></li>
  </ol>
+ <div class="ab-sec"><h3>See it in 40 seconds</h3><video class="ab-vid" src="howto.mp4" poster="howto.jpg" controls playsinline preload="none" aria-label="How to use the Batcave Reading Log, step by step"></video></div>
  <div class="ab-sec"><h3>House rules</h3><p>Plenty of Batman. No romantasy. No jury, no appeal. The verdict is final.</p></div>
  <div class="ab-sec"><h3>From the Batcave</h3>
   <p><b>The Visual Verdict:</b> reviews graphed scene by scene.</p>
