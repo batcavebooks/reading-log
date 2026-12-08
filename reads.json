@@ -1,6 +1,2814 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "items": [
+  {
+   "title": "Solenoid",
+   "author": "Mircea Cărtărescu",
+   "format": "book",
+   "finished": "2027-03-10",
+   "showFrom": "2027-03-10",
+   "rating": 4.5,
+   "review": "Six hundred pages of fever dream. A monster of a book.",
+   "lines": [
+    {
+     "name": "Arty",
+     "pts": [
+      4.8,
+      4.7,
+      4.9,
+      5,
+      4.8
+     ]
+    },
+    {
+     "name": "Spooky",
+     "pts": [
+      3.7,
+      4.2,
+      4.9,
+      5.0,
+      4.8
+     ]
+    },
+    {
+     "name": "Sci-Fi",
+     "pts": [
+      4.0,
+      4.3,
+      4.5,
+      4.5,
+      4.6
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      3.3,
+      3.7,
+      3.9,
+      4.3,
+      4.4
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1447474382i/27826456.jpg"
+  },
+  {
+   "title": "No Country for Old Men",
+   "author": "Cormac McCarthy",
+   "format": "book",
+   "finished": "2027-03-10",
+   "showFrom": "2027-03-10",
+   "rating": 4.5,
+   "review": "Chigurh and his coin toss. Lean, brutal, unforgettable.",
+   "lines": [
+    {
+     "name": "Violence",
+     "pts": [
+      3.5,
+      4.3,
+      5,
+      4.5,
+      5
+     ]
+    },
+    {
+     "name": "Suspense",
+     "pts": [
+      3.3,
+      3.7,
+      4.4,
+      5,
+      4.6
+     ]
+    },
+    {
+     "name": "Dialogue",
+     "pts": [
+      4.5,
+      4.6,
+      4.3,
+      4.5,
+      4.4
+     ]
+    },
+    {
+     "name": "Page Turner",
+     "pts": [
+      3.4,
+      3.9,
+      4.2,
+      4.3,
+      4.4
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1740778210i/23515727.jpg"
+  },
+  {
+   "title": "The Salt Eaters",
+   "author": "Toni Cade Bambara",
+   "format": "book",
+   "finished": "2027-03-10",
+   "showFrom": "2027-03-10",
+   "rating": 3.5,
+   "review": "A healing in a Georgia clinic, told sideways. Demanding and rich.",
+   "lines": [
+    {
+     "name": "Arty",
+     "pts": [
+      3.8,
+      3.9,
+      4.0,
+      4.1,
+      3.9
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      2.9,
+      3.1,
+      3.5,
+      3.5,
+      4.0
+     ]
+    },
+    {
+     "name": "Magic",
+     "pts": [
+      2.6,
+      3.1,
+      3.4,
+      3.5,
+      3.6
+     ]
+    },
+    {
+     "name": "Dialogue",
+     "pts": [
+      3.1,
+      3.4,
+      3.3,
+      3.2,
+      3.4
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1348926168i/157929.jpg"
+  },
+  {
+   "title": "The Great When",
+   "author": "Alan Moore",
+   "format": "book",
+   "finished": "2027-03-10",
+   "showFrom": "2027-03-10",
+   "rating": 4,
+   "review": "London's hidden twin, drawn by a wizard. Dense, mad, worth the climb.",
+   "lines": [
+    {
+     "name": "Fantasy",
+     "pts": [
+      3.8,
+      4.1,
+      4.4,
+      4.4,
+      4.5
+     ]
+    },
+    {
+     "name": "Magic",
+     "pts": [
+      3.5,
+      4.0,
+      4.1,
+      4.3,
+      4.4
+     ]
+    },
+    {
+     "name": "Arty",
+     "pts": [
+      3.9,
+      3.9,
+      4.1,
+      3.9,
+      4.1
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      2.9,
+      3.1,
+      3.4,
+      3.5,
+      3.8
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1714651357i/206101580.jpg"
+  },
+  {
+   "title": "Young Mungo",
+   "author": "Douglas Stuart",
+   "format": "book",
+   "finished": "2027-03-03",
+   "showFrom": "2027-03-03",
+   "rating": 4.5,
+   "review": "Glasgow, first love and the men who want it dead. Brutal and tender.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      4.0,
+      4.3,
+      4.8,
+      5.0,
+      5
+     ]
+    },
+    {
+     "name": "Heartbreak",
+     "pts": [
+      2.8,
+      3.5,
+      4.3,
+      4.7,
+      5
+     ]
+    },
+    {
+     "name": "Violence",
+     "pts": [
+      3.1,
+      4.0,
+      4.7,
+      4.1,
+      4.9
+     ]
+    },
+    {
+     "name": "Romance",
+     "pts": [
+      3.2,
+      3.9,
+      4.5,
+      3.7,
+      4.4
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1637602267i/58891551.jpg"
+  },
+  {
+   "title": "The Blackwater Lightship",
+   "author": "Colm Tóibín",
+   "format": "book",
+   "finished": "2027-03-03",
+   "showFrom": "2027-03-03",
+   "rating": 4,
+   "review": "Three generations of women round a dying man's bed. Quietly huge.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      3.4,
+      3.8,
+      4.0,
+      4.4,
+      4.6
+     ]
+    },
+    {
+     "name": "Heartbreak",
+     "pts": [
+      2.3,
+      3.0,
+      3.6,
+      4.2,
+      4.5
+     ]
+    },
+    {
+     "name": "Dialogue",
+     "pts": [
+      4.0,
+      4.1,
+      3.8,
+      4.0,
+      3.9
+     ]
+    },
+    {
+     "name": "Satisfying End",
+     "pts": [
+      2.4,
+      2.4,
+      2.6,
+      3.4,
+      3.9
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1393916431i/43702.jpg"
+  },
+  {
+   "title": "Wild",
+   "author": "Kristin Hannah",
+   "format": "book",
+   "finished": "2027-03-03",
+   "showFrom": "2027-03-03",
+   "rating": 3.75,
+   "review": "Big feelings, big landscapes. Hannah knows exactly which buttons to press.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      3.3,
+      3.6,
+      3.8,
+      4.2,
+      4.2
+     ]
+    },
+    {
+     "name": "Adventure",
+     "pts": [
+      3.1,
+      3.7,
+      4.0,
+      3.8,
+      4.2
+     ]
+    },
+    {
+     "name": "Heartbreak",
+     "pts": [
+      1.9,
+      2.7,
+      3.0,
+      3.7,
+      4.1
+     ]
+    },
+    {
+     "name": "Page Turner",
+     "pts": [
+      2.8,
+      3.2,
+      3.3,
+      3.7,
+      3.7
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1591911781i/53962509.jpg"
+  },
+  {
+   "title": "The Lies of Locke Lamora",
+   "author": "Scott Lynch",
+   "format": "book",
+   "finished": "2027-03-03",
+   "showFrom": "2027-03-03",
+   "rating": 4.5,
+   "review": "Ocean's Eleven in a fantasy Venice. Pure fun.",
+   "lines": [
+    {
+     "name": "Fantasy",
+     "pts": [
+      4.2,
+      4.6,
+      4.9,
+      5,
+      5
+     ]
+    },
+    {
+     "name": "Adventure",
+     "pts": [
+      3.8,
+      4.5,
+      4.9,
+      4.6,
+      4.8
+     ]
+    },
+    {
+     "name": "Comedy",
+     "pts": [
+      4.7,
+      4.6,
+      4.3,
+      3.9,
+      3.9
+     ]
+    },
+    {
+     "name": "Page Turner",
+     "pts": [
+      3.5,
+      3.9,
+      4.2,
+      4.4,
+      4.4
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1458646334i/29588376.jpg"
+  },
+  {
+   "title": "The Lacuna",
+   "author": "Barbara Kingsolver",
+   "format": "book",
+   "finished": "2027-03-03",
+   "showFrom": "2027-03-03",
+   "rating": 4,
+   "review": "Kahlo, Trotsky and a quiet cook in the middle of it all.",
+   "lines": [
+    {
+     "name": "History",
+     "pts": [
+      4.2,
+      4.2,
+      4.5,
+      4.4,
+      4.2
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      3.3,
+      3.6,
+      4.1,
+      4.1,
+      4.3
+     ]
+    },
+    {
+     "name": "Arty",
+     "pts": [
+      3.8,
+      3.9,
+      3.9,
+      3.9,
+      4.0
+     ]
+    },
+    {
+     "name": "Heartbreak",
+     "pts": [
+      1.9,
+      2.5,
+      3.2,
+      3.7,
+      3.9
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1793287548i/223353853.jpg"
+  },
+  {
+   "title": "All the Broken Places",
+   "author": "John Boyne",
+   "format": "book",
+   "finished": "2027-02-24",
+   "showFrom": "2027-02-24",
+   "rating": 3.75,
+   "review": "The sister from The Boy in the Striped Pyjamas, still running.",
+   "lines": [
+    {
+     "name": "History",
+     "pts": [
+      4.1,
+      4.1,
+      4.2,
+      4.1,
+      4.1
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      3.2,
+      3.4,
+      3.7,
+      4.0,
+      4.0
+     ]
+    },
+    {
+     "name": "Heartbreak",
+     "pts": [
+      2.0,
+      2.6,
+      3.2,
+      3.6,
+      4.2
+     ]
+    },
+    {
+     "name": "Dialogue",
+     "pts": [
+      3.3,
+      3.6,
+      3.4,
+      3.4,
+      3.4
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1656310895i/61111301.jpg"
+  },
+  {
+   "title": "Butter",
+   "author": "Asako Yuzuki",
+   "format": "book",
+   "finished": "2027-02-24",
+   "showFrom": "2027-02-24",
+   "rating": 3.75,
+   "review": "True crime cooked in butter. Hungry, sharp, a touch too long.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      3.3,
+      3.6,
+      4.0,
+      4.2,
+      4.2
+     ]
+    },
+    {
+     "name": "Suspense",
+     "pts": [
+      2.5,
+      3.1,
+      3.8,
+      4.2,
+      4.1
+     ]
+    },
+    {
+     "name": "Arty",
+     "pts": [
+      3.7,
+      3.6,
+      3.8,
+      3.9,
+      3.6
+     ]
+    },
+    {
+     "name": "Dialogue",
+     "pts": [
+      3.5,
+      3.4,
+      3.4,
+      3.5,
+      3.6
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1698348373i/200776812.jpg"
+  },
+  {
+   "title": "Blood's a Rover",
+   "author": "James Ellroy",
+   "format": "book",
+   "finished": "2027-02-24",
+   "showFrom": "2027-02-24",
+   "rating": 4.25,
+   "review": "Ellroy's America at its nastiest. Exhausting. Brilliant.",
+   "lines": [
+    {
+     "name": "Violence",
+     "pts": [
+      3.3,
+      4.1,
+      4.9,
+      4.4,
+      5
+     ]
+    },
+    {
+     "name": "History",
+     "pts": [
+      4.4,
+      4.4,
+      4.5,
+      4.3,
+      4.4
+     ]
+    },
+    {
+     "name": "Dialogue",
+     "pts": [
+      4.2,
+      4.3,
+      4.2,
+      4.3,
+      4.1
+     ]
+    },
+    {
+     "name": "Page Turner",
+     "pts": [
+      3.3,
+      3.5,
+      4.0,
+      4.2,
+      4.2
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1430043225i/6094181.jpg"
+  },
+  {
+   "title": "Annihilation",
+   "author": "Michel Houellebecq",
+   "format": "book",
+   "finished": "2027-02-24",
+   "showFrom": "2027-02-24",
+   "rating": 3.5,
+   "review": "A political thriller that wanders off to face death instead. Bleak, oddly tender.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      3.2,
+      3.3,
+      3.7,
+      3.8,
+      4.2
+     ]
+    },
+    {
+     "name": "Suspense",
+     "pts": [
+      2.3,
+      2.7,
+      3.5,
+      3.9,
+      3.8
+     ]
+    },
+    {
+     "name": "Dialogue",
+     "pts": [
+      3.4,
+      3.6,
+      3.3,
+      3.4,
+      3.5
+     ]
+    },
+    {
+     "name": "Heartbreak",
+     "pts": [
+      1.5,
+      2.2,
+      2.8,
+      3.2,
+      3.5
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1718696064i/205351986.jpg"
+  },
+  {
+   "title": "Strange Flowers",
+   "author": "Donal Ryan",
+   "format": "book",
+   "finished": "2027-02-24",
+   "showFrom": "2027-02-24",
+   "rating": 4.5,
+   "review": "A daughter walks out and a family waits. Ryan breaks your heart politely.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      3.9,
+      4.5,
+      4.7,
+      4.9,
+      5
+     ]
+    },
+    {
+     "name": "Heartbreak",
+     "pts": [
+      2.9,
+      3.5,
+      4.0,
+      4.8,
+      4.9
+     ]
+    },
+    {
+     "name": "Dialogue",
+     "pts": [
+      4.5,
+      4.5,
+      4.3,
+      4.5,
+      4.6
+     ]
+    },
+    {
+     "name": "Satisfying End",
+     "pts": [
+      2.8,
+      3.0,
+      3.3,
+      3.9,
+      4.6
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1575041559i/49009500.jpg"
+  },
+  {
+   "title": "Solar",
+   "author": "Ian McEwan",
+   "format": "book",
+   "finished": "2027-02-17",
+   "showFrom": "2027-02-17",
+   "rating": 3.25,
+   "review": "A Nobel laureate behaving badly. Funny in patches, smug in others.",
+   "lines": [
+    {
+     "name": "Comedy",
+     "pts": [
+      3.8,
+      3.8,
+      3.5,
+      3.1,
+      3.0
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      2.6,
+      2.8,
+      3.2,
+      3.3,
+      3.5
+     ]
+    },
+    {
+     "name": "Dialogue",
+     "pts": [
+      3.2,
+      3.1,
+      3.0,
+      3.4,
+      3.3
+     ]
+    },
+    {
+     "name": "Sci-Fi",
+     "pts": [
+      2.6,
+      2.9,
+      2.9,
+      3.1,
+      3.0
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1320510358i/7140754.jpg"
+  },
+  {
+   "title": "The Rose Field",
+   "author": "Philip Pullman",
+   "format": "book",
+   "finished": "2027-02-17",
+   "showFrom": "2027-02-17",
+   "rating": 4.25,
+   "review": "The end of Lyra's road. Big ideas, the right goodbye.",
+   "lines": [
+    {
+     "name": "Fantasy",
+     "pts": [
+      4.0,
+      4.4,
+      4.7,
+      4.7,
+      4.8
+     ]
+    },
+    {
+     "name": "Adventure",
+     "pts": [
+      3.8,
+      4.3,
+      4.7,
+      4.5,
+      4.7
+     ]
+    },
+    {
+     "name": "Magic",
+     "pts": [
+      3.3,
+      4.1,
+      4.4,
+      4.2,
+      4.3
+     ]
+    },
+    {
+     "name": "Satisfying End",
+     "pts": [
+      2.5,
+      2.9,
+      2.9,
+      3.6,
+      4.2
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1752160654i/228587642.jpg"
+  },
+  {
+   "title": "Bury Our Bones in the Midnight Soil",
+   "author": "V.E. Schwab",
+   "format": "book",
+   "finished": "2027-02-17",
+   "showFrom": "2027-02-17",
+   "rating": 3.75,
+   "review": "Three women, three centuries, a lot of blood. Gothic and hungry.",
+   "lines": [
+    {
+     "name": "Spooky",
+     "pts": [
+      2.9,
+      3.5,
+      4.3,
+      4.4,
+      4.2
+     ]
+    },
+    {
+     "name": "Romance",
+     "pts": [
+      3.0,
+      3.6,
+      4.1,
+      3.4,
+      3.9
+     ]
+    },
+    {
+     "name": "Fantasy",
+     "pts": [
+      3.3,
+      3.5,
+      3.9,
+      3.9,
+      3.9
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      2.5,
+      2.8,
+      3.1,
+      3.3,
+      3.5
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1752327619i/215020997.jpg"
+  },
+  {
+   "title": "The Informers",
+   "author": "Bret Easton Ellis",
+   "format": "book",
+   "finished": "2027-02-17",
+   "showFrom": "2027-02-17",
+   "rating": 3.25,
+   "review": "LA stories, vampires included. Cold by design.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      2.8,
+      3.2,
+      3.4,
+      3.6,
+      3.8
+     ]
+    },
+    {
+     "name": "Violence",
+     "pts": [
+      2.0,
+      2.9,
+      3.5,
+      3.1,
+      3.7
+     ]
+    },
+    {
+     "name": "Dialogue",
+     "pts": [
+      3.0,
+      3.3,
+      3.2,
+      3.2,
+      3.2
+     ]
+    },
+    {
+     "name": "Arty",
+     "pts": [
+      3.0,
+      3.0,
+      2.9,
+      2.9,
+      3.0
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1694958025i/143807215.jpg"
+  },
+  {
+   "title": "The Mercy of Gods",
+   "author": "James S.A. Corey",
+   "format": "book",
+   "finished": "2027-02-17",
+   "showFrom": "2027-02-17",
+   "rating": 4,
+   "review": "Humanity as lab rats for an alien empire. The Expanse crew, new playground.",
+   "lines": [
+    {
+     "name": "Sci-Fi",
+     "pts": [
+      3.8,
+      4.2,
+      4.6,
+      4.6,
+      4.6
+     ]
+    },
+    {
+     "name": "Adventure",
+     "pts": [
+      3.5,
+      4.0,
+      4.2,
+      4.1,
+      4.3
+     ]
+    },
+    {
+     "name": "Page Turner",
+     "pts": [
+      3.3,
+      3.6,
+      3.9,
+      4.2,
+      4.2
+     ]
+    },
+    {
+     "name": "Violence",
+     "pts": [
+      2.5,
+      3.2,
+      4.0,
+      3.4,
+      4.1
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1725128722i/201930181.jpg"
+  },
+  {
+   "title": "1984",
+   "author": "George Orwell",
+   "format": "book",
+   "finished": "2027-02-10",
+   "showFrom": "2027-02-10",
+   "rating": 4.75,
+   "review": "Big Brother, Room 101 and the bleakest ending going.",
+   "lines": [
+    {
+     "name": "Sci-Fi",
+     "pts": [
+      4.8,
+      5,
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "name": "Suspense",
+     "pts": [
+      3.3,
+      4.1,
+      4.7,
+      5,
+      4.9
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      3.8,
+      4.2,
+      4.4,
+      4.5,
+      4.8
+     ]
+    },
+    {
+     "name": "Heartbreak",
+     "pts": [
+      2.6,
+      3.4,
+      3.9,
+      4.4,
+      4.9
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1657781256i/61439040.jpg"
+  },
+  {
+   "title": "Outline",
+   "author": "Rachel Cusk",
+   "format": "book",
+   "finished": "2027-02-10",
+   "showFrom": "2027-02-10",
+   "rating": 3.75,
+   "review": "A woman who listens while everyone else confesses. Cool and precise.",
+   "lines": [
+    {
+     "name": "Dialogue",
+     "pts": [
+      4.2,
+      4.1,
+      4.2,
+      4.2,
+      4.3
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      3.1,
+      3.3,
+      3.8,
+      3.8,
+      4.2
+     ]
+    },
+    {
+     "name": "Arty",
+     "pts": [
+      3.7,
+      3.6,
+      3.9,
+      3.8,
+      3.8
+     ]
+    },
+    {
+     "name": "Heartbreak",
+     "pts": [
+      1.7,
+      2.4,
+      2.9,
+      3.6,
+      3.7
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1403832251i/21400742.jpg"
+  },
+  {
+   "title": "Time Shelter",
+   "author": "Georgi Gospodinov",
+   "format": "book",
+   "finished": "2027-02-10",
+   "showFrom": "2027-02-10",
+   "rating": 4,
+   "review": "Clinics where you live in your favourite decade. Then whole countries vote for one.",
+   "lines": [
+    {
+     "name": "Arty",
+     "pts": [
+      4.2,
+      4.4,
+      4.6,
+      4.5,
+      4.4
+     ]
+    },
+    {
+     "name": "History",
+     "pts": [
+      4.1,
+      4.3,
+      4.3,
+      4.1,
+      4.1
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      3.1,
+      3.3,
+      3.8,
+      3.8,
+      4.0
+     ]
+    },
+    {
+     "name": "Comedy",
+     "pts": [
+      3.9,
+      4.0,
+      3.6,
+      3.3,
+      3.1
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1645247437i/58999261.jpg"
+  },
+  {
+   "title": "Only the Astronauts",
+   "author": "Ceridwen Dovey",
+   "format": "book",
+   "finished": "2027-02-10",
+   "showFrom": "2027-02-10",
+   "rating": 3.75,
+   "review": "Space junk tells its own stories. Odd, witty, oddly moving.",
+   "lines": [
+    {
+     "name": "Sci-Fi",
+     "pts": [
+      3.7,
+      4.0,
+      4.1,
+      4.2,
+      4.2
+     ]
+    },
+    {
+     "name": "Arty",
+     "pts": [
+      3.8,
+      4.0,
+      4.1,
+      4.1,
+      4.0
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      2.7,
+      3.1,
+      3.5,
+      3.5,
+      3.7
+     ]
+    },
+    {
+     "name": "Comedy",
+     "pts": [
+      3.8,
+      3.6,
+      3.4,
+      3.1,
+      2.9
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1705049118i/204513084.jpg"
+  },
+  {
+   "title": "Snow",
+   "author": "John Banville",
+   "format": "book",
+   "finished": "2027-02-10",
+   "showFrom": "2027-02-10",
+   "rating": 3.75,
+   "review": "A priest dead in a Big House, 1957. Banville does a country-house murder his way.",
+   "lines": [
+    {
+     "name": "Whodunnit",
+     "pts": [
+      3.4,
+      3.8,
+      4.2,
+      4.2,
+      4.3
+     ]
+    },
+    {
+     "name": "History",
+     "pts": [
+      3.8,
+      3.8,
+      3.8,
+      3.8,
+      4.0
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      2.8,
+      3.3,
+      3.4,
+      3.5,
+      3.9
+     ]
+    },
+    {
+     "name": "Suspense",
+     "pts": [
+      1.8,
+      2.7,
+      3.2,
+      3.8,
+      3.6
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1584824767i/50353739.jpg"
+  },
+  {
+   "title": "The Magician",
+   "author": "Colm Tóibín",
+   "format": "book",
+   "finished": "2027-02-03",
+   "showFrom": "2027-02-03",
+   "rating": 4.25,
+   "review": "Thomas Mann's whole life, told with real patience.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      3.8,
+      4.1,
+      4.3,
+      4.6,
+      4.7
+     ]
+    },
+    {
+     "name": "History",
+     "pts": [
+      4.4,
+      4.5,
+      4.3,
+      4.4,
+      4.3
+     ]
+    },
+    {
+     "name": "Arty",
+     "pts": [
+      4.1,
+      4.2,
+      4.1,
+      4.3,
+      4.2
+     ]
+    },
+    {
+     "name": "Dialogue",
+     "pts": [
+      3.8,
+      4.0,
+      3.9,
+      4.0,
+      4.1
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1629894225i/56897459.jpg"
+  },
+  {
+   "title": "The Great Gatsby",
+   "author": "F. Scott Fitzgerald",
+   "format": "book",
+   "finished": "2027-02-03",
+   "showFrom": "2027-02-03",
+   "rating": 4.5,
+   "review": "Short, perfect, and still the best party you never got invited to.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      4.1,
+      4.2,
+      4.7,
+      4.8,
+      4.9
+     ]
+    },
+    {
+     "name": "Heartbreak",
+     "pts": [
+      3.0,
+      3.7,
+      4.2,
+      4.9,
+      5.0
+     ]
+    },
+    {
+     "name": "Arty",
+     "pts": [
+      4.3,
+      4.3,
+      4.5,
+      4.6,
+      4.4
+     ]
+    },
+    {
+     "name": "Dialogue",
+     "pts": [
+      4.2,
+      4.3,
+      4.1,
+      4.3,
+      4.2
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1650033243i/41733839.jpg"
+  },
+  {
+   "title": "Dubliners",
+   "author": "James Joyce",
+   "format": "book",
+   "finished": "2027-02-03",
+   "showFrom": "2027-02-03",
+   "rating": 4.5,
+   "review": "Fifteen stories, one city, and The Dead to finish you off.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      3.9,
+      4.4,
+      4.7,
+      4.7,
+      5
+     ]
+    },
+    {
+     "name": "Arty",
+     "pts": [
+      4.6,
+      4.6,
+      4.6,
+      4.7,
+      4.8
+     ]
+    },
+    {
+     "name": "Dialogue",
+     "pts": [
+      4.5,
+      4.6,
+      4.4,
+      4.6,
+      4.4
+     ]
+    },
+    {
+     "name": "Heartbreak",
+     "pts": [
+      2.4,
+      3.0,
+      3.7,
+      4.2,
+      4.6
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1512837308i/37151111.jpg"
+  },
+  {
+   "title": "The Handmaid's Tale",
+   "author": "Margaret Atwood",
+   "format": "book",
+   "finished": "2027-02-03",
+   "showFrom": "2027-02-03",
+   "rating": 4.5,
+   "review": "Gilead never gets less frightening.",
+   "lines": [
+    {
+     "name": "Sci-Fi",
+     "pts": [
+      4.4,
+      4.8,
+      4.9,
+      5.0,
+      5.0
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      4.0,
+      4.0,
+      4.4,
+      4.6,
+      4.8
+     ]
+    },
+    {
+     "name": "Suspense",
+     "pts": [
+      2.8,
+      3.7,
+      4.2,
+      4.8,
+      4.6
+     ]
+    },
+    {
+     "name": "Heartbreak",
+     "pts": [
+      2.6,
+      3.2,
+      3.6,
+      4.3,
+      4.6
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1488552336i/34454589.jpg"
+  },
+  {
+   "title": "The Snowman",
+   "author": "Jo Nesbø",
+   "format": "book",
+   "finished": "2027-02-03",
+   "showFrom": "2027-02-03",
+   "rating": 3.75,
+   "review": "Harry Hole and a killer who builds snowmen. Proper airport thriller.",
+   "lines": [
+    {
+     "name": "Whodunnit",
+     "pts": [
+      3.3,
+      3.9,
+      4.2,
+      4.4,
+      4.2
+     ]
+    },
+    {
+     "name": "Suspense",
+     "pts": [
+      2.4,
+      3.1,
+      3.7,
+      4.3,
+      3.9
+     ]
+    },
+    {
+     "name": "Violence",
+     "pts": [
+      2.5,
+      3.4,
+      3.7,
+      3.3,
+      3.9
+     ]
+    },
+    {
+     "name": "Page Turner",
+     "pts": [
+      2.8,
+      3.2,
+      3.5,
+      3.6,
+      3.8
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1699120356i/132950352.jpg"
+  },
+  {
+   "title": "Ham on Rye",
+   "author": "Charles Bukowski",
+   "format": "book",
+   "finished": "2027-01-27",
+   "showFrom": "2027-01-27",
+   "rating": 4,
+   "review": "Bukowski's childhood, all fists and acne. Ugly, funny, honest.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      3.7,
+      3.9,
+      4.1,
+      4.4,
+      4.5
+     ]
+    },
+    {
+     "name": "Comedy",
+     "pts": [
+      4.5,
+      4.4,
+      4.1,
+      3.7,
+      3.6
+     ]
+    },
+    {
+     "name": "Violence",
+     "pts": [
+      2.6,
+      3.4,
+      4.0,
+      3.6,
+      4.3
+     ]
+    },
+    {
+     "name": "Dialogue",
+     "pts": [
+      3.5,
+      3.8,
+      3.7,
+      3.7,
+      3.7
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1699788425i/161623358.jpg"
+  },
+  {
+   "title": "Lunar Park",
+   "author": "Bret Easton Ellis",
+   "format": "book",
+   "finished": "2027-01-27",
+   "showFrom": "2027-01-27",
+   "rating": 3.75,
+   "review": "Ellis plays himself in a haunted house. Meta, creepy, messy.",
+   "lines": [
+    {
+     "name": "Spooky",
+     "pts": [
+      3.1,
+      3.7,
+      4.1,
+      4.2,
+      4.0
+     ]
+    },
+    {
+     "name": "Horror",
+     "pts": [
+      2.5,
+      3.2,
+      3.8,
+      4.4,
+      4.0
+     ]
+    },
+    {
+     "name": "Comedy",
+     "pts": [
+      4.1,
+      3.9,
+      3.5,
+      3.1,
+      3.0
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      2.6,
+      2.8,
+      3.3,
+      3.4,
+      3.5
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1697799610i/130652195.jpg"
+  },
+  {
+   "title": "A Man Called Ove",
+   "author": "Fredrik Backman",
+   "format": "book",
+   "finished": "2027-01-27",
+   "showFrom": "2027-01-27",
+   "rating": 4,
+   "review": "The grumpiest man alive, and you'll cry anyway. Don't fight it.",
+   "lines": [
+    {
+     "name": "Comedy",
+     "pts": [
+      4.5,
+      4.5,
+      4.4,
+      4.1,
+      3.7
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      3.3,
+      3.5,
+      3.8,
+      4.1,
+      4.3
+     ]
+    },
+    {
+     "name": "Heartbreak",
+     "pts": [
+      2.1,
+      2.7,
+      3.3,
+      4.1,
+      4.3
+     ]
+    },
+    {
+     "name": "Satisfying End",
+     "pts": [
+      2.5,
+      2.5,
+      2.8,
+      3.2,
+      4.1
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1405259930i/18774964.jpg"
+  },
+  {
+   "title": "The Secret Commonwealth",
+   "author": "Philip Pullman",
+   "format": "book",
+   "finished": "2027-01-27",
+   "showFrom": "2027-01-27",
+   "rating": 4,
+   "review": "Grown-up Lyra, losing her daemon and her way. Darker and slower.",
+   "lines": [
+    {
+     "name": "Fantasy",
+     "pts": [
+      3.7,
+      4.2,
+      4.5,
+      4.6,
+      4.4
+     ]
+    },
+    {
+     "name": "Adventure",
+     "pts": [
+      3.4,
+      4.0,
+      4.3,
+      4.2,
+      4.4
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      3.1,
+      3.5,
+      3.8,
+      4.0,
+      4.0
+     ]
+    },
+    {
+     "name": "Magic",
+     "pts": [
+      2.8,
+      3.5,
+      3.8,
+      3.7,
+      3.9
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1563043403i/19034943.jpg"
+  },
+  {
+   "title": "Destination: Morgue!",
+   "author": "James Ellroy",
+   "format": "book",
+   "finished": "2027-01-27",
+   "showFrom": "2027-01-27",
+   "rating": 3.75,
+   "review": "LA crime fact and fiction in that hopped-up voice. A bit of a grab bag.",
+   "lines": [
+    {
+     "name": "History",
+     "pts": [
+      3.9,
+      4.2,
+      4.2,
+      4.1,
+      4.2
+     ]
+    },
+    {
+     "name": "Violence",
+     "pts": [
+      2.5,
+      3.4,
+      4.2,
+      3.6,
+      4.4
+     ]
+    },
+    {
+     "name": "Dialogue",
+     "pts": [
+      3.5,
+      3.7,
+      3.6,
+      3.9,
+      3.8
+     ]
+    },
+    {
+     "name": "Arty",
+     "pts": [
+      3.4,
+      3.4,
+      3.5,
+      3.6,
+      3.4
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1320474617i/106342.jpg"
+  },
+  {
+   "title": "The Secret Scripture",
+   "author": "Sebastian Barry",
+   "format": "book",
+   "finished": "2027-01-20",
+   "showFrom": "2027-01-20",
+   "rating": 4.25,
+   "review": "A hundred-year-old woman in an asylum sets the record straight. Barry's prose sings.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      3.8,
+      4.0,
+      4.3,
+      4.7,
+      4.9
+     ]
+    },
+    {
+     "name": "History",
+     "pts": [
+      4.2,
+      4.4,
+      4.5,
+      4.3,
+      4.3
+     ]
+    },
+    {
+     "name": "Heartbreak",
+     "pts": [
+      2.3,
+      3.0,
+      3.8,
+      4.4,
+      4.5
+     ]
+    },
+    {
+     "name": "Arty",
+     "pts": [
+      3.8,
+      3.9,
+      4.1,
+      4.0,
+      4.1
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1325714117i/3419808.jpg"
+  },
+  {
+   "title": "The Blue Guitar",
+   "author": "John Banville",
+   "format": "book",
+   "finished": "2027-01-20",
+   "showFrom": "2027-01-20",
+   "rating": 3.5,
+   "review": "A painter who steals things, his friend's wife included. Gorgeous sentences.",
+   "lines": [
+    {
+     "name": "Arty",
+     "pts": [
+      3.7,
+      3.8,
+      3.8,
+      4.0,
+      3.9
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      2.8,
+      3.0,
+      3.4,
+      3.7,
+      3.9
+     ]
+    },
+    {
+     "name": "Comedy",
+     "pts": [
+      3.8,
+      3.7,
+      3.4,
+      3.0,
+      2.8
+     ]
+    },
+    {
+     "name": "Dialogue",
+     "pts": [
+      3.3,
+      3.4,
+      3.1,
+      3.3,
+      3.2
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1774862730i/25241497.jpg"
+  },
+  {
+   "title": "Beatlebone",
+   "author": "Kevin Barry",
+   "format": "book",
+   "finished": "2027-01-20",
+   "showFrom": "2027-01-20",
+   "rating": 3.75,
+   "review": "John Lennon goes looking for his island. Wild, funny, very Barry.",
+   "lines": [
+    {
+     "name": "Comedy",
+     "pts": [
+      4.5,
+      4.4,
+      4.1,
+      3.6,
+      3.5
+     ]
+    },
+    {
+     "name": "Arty",
+     "pts": [
+      4.0,
+      4.0,
+      4.0,
+      3.9,
+      4.1
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      2.8,
+      3.2,
+      3.6,
+      3.6,
+      3.8
+     ]
+    },
+    {
+     "name": "Adventure",
+     "pts": [
+      2.6,
+      3.4,
+      3.5,
+      3.3,
+      3.6
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1439580838i/25614241.jpg"
+  },
+  {
+   "title": "Gabriel's Moon",
+   "author": "William Boyd",
+   "format": "book",
+   "finished": "2027-01-20",
+   "showFrom": "2027-01-20",
+   "rating": 3.75,
+   "review": "A reluctant spy with a reporter's nose. Smooth, old-school, satisfying.",
+   "lines": [
+    {
+     "name": "Spycraft",
+     "pts": [
+      3.5,
+      4.0,
+      4.2,
+      4.3,
+      4.2
+     ]
+    },
+    {
+     "name": "History",
+     "pts": [
+      3.7,
+      3.9,
+      3.9,
+      3.9,
+      4.0
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      2.9,
+      3.2,
+      3.4,
+      3.8,
+      3.8
+     ]
+    },
+    {
+     "name": "Page Turner",
+     "pts": [
+      2.6,
+      3.0,
+      3.3,
+      3.5,
+      3.8
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1721713350i/215198466.jpg"
+  },
+  {
+   "title": "Endling",
+   "author": "Maria Reva",
+   "format": "book",
+   "finished": "2027-01-20",
+   "showFrom": "2027-01-20",
+   "rating": 4,
+   "review": "Snails, a war and a novel that keeps breaking its own rules. Bold as anything.",
+   "lines": [
+    {
+     "name": "Comedy",
+     "pts": [
+      4.5,
+      4.5,
+      4.3,
+      3.8,
+      3.9
+     ]
+    },
+    {
+     "name": "Arty",
+     "pts": [
+      4.1,
+      4.2,
+      4.2,
+      4.1,
+      4.2
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      3.2,
+      3.4,
+      3.6,
+      4.0,
+      4.2
+     ]
+    },
+    {
+     "name": "Adventure",
+     "pts": [
+      2.8,
+      3.7,
+      3.9,
+      3.6,
+      3.9
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1731469634i/218460339.jpg"
+  },
+  {
+   "title": "The Master",
+   "author": "Colm Tóibín",
+   "format": "book",
+   "finished": "2027-01-13",
+   "showFrom": "2027-01-13",
+   "rating": 4.25,
+   "review": "Henry James, lonely and watching. Restraint as an art form.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      3.8,
+      4.2,
+      4.5,
+      4.5,
+      4.7
+     ]
+    },
+    {
+     "name": "Arty",
+     "pts": [
+      4.4,
+      4.5,
+      4.4,
+      4.6,
+      4.4
+     ]
+    },
+    {
+     "name": "History",
+     "pts": [
+      4.1,
+      4.2,
+      4.0,
+      4.3,
+      4.0
+     ]
+    },
+    {
+     "name": "Heartbreak",
+     "pts": [
+      2.1,
+      2.8,
+      3.4,
+      3.9,
+      4.3
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1451441939i/1084126.jpg"
+  },
+  {
+   "title": "The Coast Road",
+   "author": "Alan Murrin",
+   "format": "book",
+   "finished": "2027-01-13",
+   "showFrom": "2027-01-13",
+   "rating": 4.25,
+   "review": "Donegal, 1994, and no way out of a marriage. Quiet, furious, perfectly judged.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      3.7,
+      4.1,
+      4.3,
+      4.7,
+      4.7
+     ]
+    },
+    {
+     "name": "History",
+     "pts": [
+      4.4,
+      4.4,
+      4.5,
+      4.3,
+      4.3
+     ]
+    },
+    {
+     "name": "Heartbreak",
+     "pts": [
+      2.3,
+      3.0,
+      3.6,
+      4.2,
+      4.4
+     ]
+    },
+    {
+     "name": "Dialogue",
+     "pts": [
+      3.9,
+      4.0,
+      3.8,
+      4.1,
+      4.0
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1702639722i/198530985.jpg"
+  },
+  {
+   "title": "Brave New World",
+   "author": "Aldous Huxley",
+   "format": "book",
+   "finished": "2027-01-13",
+   "showFrom": "2027-01-13",
+   "rating": 4,
+   "review": "Happiness as a weapon. Still the dystopia that feels most like now.",
+   "lines": [
+    {
+     "name": "Sci-Fi",
+     "pts": [
+      4.0,
+      4.2,
+      4.3,
+      4.5,
+      4.6
+     ]
+    },
+    {
+     "name": "Arty",
+     "pts": [
+      4.3,
+      4.0,
+      4.2,
+      4.2,
+      4.1
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      3.0,
+      3.4,
+      3.6,
+      4.0,
+      4.0
+     ]
+    },
+    {
+     "name": "Dialogue",
+     "pts": [
+      3.6,
+      3.8,
+      3.6,
+      3.9,
+      3.8
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1677833954i/38244972.jpg"
+  },
+  {
+   "title": "The Women of Troy",
+   "author": "Pat Barker",
+   "format": "book",
+   "finished": "2027-01-13",
+   "showFrom": "2027-01-13",
+   "rating": 4,
+   "review": "The war's over. For the women, the worst part's only starting.",
+   "lines": [
+    {
+     "name": "History",
+     "pts": [
+      4.3,
+      4.5,
+      4.3,
+      4.3,
+      4.2
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      3.3,
+      3.6,
+      4.0,
+      4.2,
+      4.5
+     ]
+    },
+    {
+     "name": "Violence",
+     "pts": [
+      2.7,
+      3.5,
+      4.2,
+      3.6,
+      4.4
+     ]
+    },
+    {
+     "name": "Dialogue",
+     "pts": [
+      3.6,
+      3.6,
+      3.6,
+      3.8,
+      3.9
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1603739353i/55440232.jpg"
+  },
+  {
+   "title": "Atonement",
+   "author": "Ian McEwan",
+   "format": "book",
+   "finished": "2027-01-13",
+   "showFrom": "2027-01-13",
+   "rating": 4.75,
+   "review": "One afternoon, one lie, a lifetime of paying for it. That ending.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      4.2,
+      4.7,
+      5.0,
+      5,
+      5
+     ]
+    },
+    {
+     "name": "Heartbreak",
+     "pts": [
+      3.2,
+      3.9,
+      4.3,
+      4.9,
+      5
+     ]
+    },
+    {
+     "name": "History",
+     "pts": [
+      4.5,
+      4.5,
+      4.5,
+      4.5,
+      4.7
+     ]
+    },
+    {
+     "name": "Satisfying End",
+     "pts": [
+      3.2,
+      3.2,
+      3.6,
+      4.2,
+      4.8
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1773518365i/6867.jpg"
+  },
+  {
+   "title": "Chain-Gang All-Stars",
+   "author": "Nana Kwame Adjei-Brenyah",
+   "format": "book",
+   "finished": "2027-01-06",
+   "showFrom": "2027-01-06",
+   "rating": 4.25,
+   "review": "Prison gladiators as reality TV. Angry, kinetic, hard to shake.",
+   "lines": [
+    {
+     "name": "Violence",
+     "pts": [
+      3.4,
+      4.1,
+      4.8,
+      4.2,
+      5
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      3.7,
+      4.0,
+      4.3,
+      4.3,
+      4.5
+     ]
+    },
+    {
+     "name": "Sci-Fi",
+     "pts": [
+      3.6,
+      4.1,
+      4.2,
+      4.1,
+      4.2
+     ]
+    },
+    {
+     "name": "Page Turner",
+     "pts": [
+      3.1,
+      3.7,
+      4.0,
+      4.1,
+      4.2
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1682956296i/61190770.jpg"
+  },
+  {
+   "title": "Unsheltered",
+   "author": "Barbara Kingsolver",
+   "format": "book",
+   "finished": "2027-01-06",
+   "showFrom": "2027-01-06",
+   "rating": 3.5,
+   "review": "Two families, one house falling down. Timely, a bit preachy.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      3.0,
+      3.3,
+      3.8,
+      3.7,
+      4.2
+     ]
+    },
+    {
+     "name": "History",
+     "pts": [
+      3.5,
+      3.6,
+      3.8,
+      3.5,
+      3.7
+     ]
+    },
+    {
+     "name": "Dialogue",
+     "pts": [
+      3.3,
+      3.5,
+      3.5,
+      3.6,
+      3.6
+     ]
+    },
+    {
+     "name": "Heartbreak",
+     "pts": [
+      1.3,
+      2.0,
+      2.5,
+      3.3,
+      3.5
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1539624556i/37959904.jpg"
+  },
+  {
+   "title": "Only the Animals",
+   "author": "Ceridwen Dovey",
+   "format": "book",
+   "finished": "2027-01-06",
+   "showFrom": "2027-01-06",
+   "rating": 4,
+   "review": "Animal souls narrate a century of human wars. Clever, and it lands.",
+   "lines": [
+    {
+     "name": "Arty",
+     "pts": [
+      4.4,
+      4.2,
+      4.4,
+      4.3,
+      4.4
+     ]
+    },
+    {
+     "name": "History",
+     "pts": [
+      4.1,
+      4.1,
+      4.1,
+      4.1,
+      4.1
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      3.2,
+      3.5,
+      3.6,
+      3.9,
+      4.2
+     ]
+    },
+    {
+     "name": "Heartbreak",
+     "pts": [
+      2.0,
+      2.6,
+      3.1,
+      3.7,
+      4.1
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1391247721i/20681123.jpg"
+  },
+  {
+   "title": "La Belle Sauvage",
+   "author": "Philip Pullman",
+   "format": "book",
+   "finished": "2027-01-06",
+   "showFrom": "2027-01-06",
+   "rating": 4.25,
+   "review": "A flood, a canoe and a baby called Lyra. Pullman back on form.",
+   "lines": [
+    {
+     "name": "Fantasy",
+     "pts": [
+      4.1,
+      4.4,
+      4.6,
+      4.7,
+      4.9
+     ]
+    },
+    {
+     "name": "Adventure",
+     "pts": [
+      3.7,
+      4.4,
+      4.7,
+      4.3,
+      4.7
+     ]
+    },
+    {
+     "name": "Magic",
+     "pts": [
+      3.5,
+      3.9,
+      4.4,
+      4.5,
+      4.3
+     ]
+    },
+    {
+     "name": "Page Turner",
+     "pts": [
+      3.2,
+      3.7,
+      4.0,
+      4.1,
+      4.2
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1498930382i/34128219.jpg"
+  },
+  {
+   "title": "Nostalgia",
+   "author": "Mircea Cărtărescu",
+   "format": "book",
+   "finished": "2027-01-06",
+   "showFrom": "2027-01-06",
+   "rating": 4,
+   "review": "Bucharest dreams that slide into nightmares. Hypnotic.",
+   "lines": [
+    {
+     "name": "Arty",
+     "pts": [
+      4.5,
+      4.5,
+      4.5,
+      4.6,
+      4.6
+     ]
+    },
+    {
+     "name": "Spooky",
+     "pts": [
+      3.1,
+      3.8,
+      4.1,
+      4.4,
+      4.1
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      3.1,
+      3.3,
+      3.6,
+      3.9,
+      4.2
+     ]
+    },
+    {
+     "name": "Magic",
+     "pts": [
+      3.1,
+      3.6,
+      3.9,
+      3.7,
+      3.8
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1348420616i/662564.jpg"
+  },
+  {
+   "title": "Time of the Child",
+   "author": "Niall Williams",
+   "format": "book",
+   "finished": "2026-12-30",
+   "showFrom": "2026-12-30",
+   "rating": 4.25,
+   "review": "Faha at Christmas, a doctor and a foundling. Warm as a hot whiskey.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      3.8,
+      4.0,
+      4.5,
+      4.5,
+      4.8
+     ]
+    },
+    {
+     "name": "Heartbreak",
+     "pts": [
+      2.7,
+      3.3,
+      3.9,
+      4.5,
+      4.9
+     ]
+    },
+    {
+     "name": "Arty",
+     "pts": [
+      4.1,
+      4.3,
+      4.4,
+      4.1,
+      4.2
+     ]
+    },
+    {
+     "name": "Satisfying End",
+     "pts": [
+      2.5,
+      2.9,
+      3.0,
+      3.5,
+      4.4
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1712025537i/201608156.jpg"
+  },
+  {
+   "title": "Lessons",
+   "author": "Ian McEwan",
+   "format": "book",
+   "finished": "2026-12-30",
+   "showFrom": "2026-12-30",
+   "rating": 4,
+   "review": "One man's whole life against seventy years of history. Long and generous.",
+   "lines": [
+    {
+     "name": "Characters",
+     "pts": [
+      3.7,
+      3.8,
+      4.2,
+      4.3,
+      4.6
+     ]
+    },
+    {
+     "name": "History",
+     "pts": [
+      3.9,
+      4.3,
+      4.2,
+      4.2,
+      4.1
+     ]
+    },
+    {
+     "name": "Heartbreak",
+     "pts": [
+      2.3,
+      2.9,
+      3.5,
+      4.0,
+      4.2
+     ]
+    },
+    {
+     "name": "Arty",
+     "pts": [
+      3.7,
+      3.6,
+      3.7,
+      3.7,
+      3.6
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1650842106i/60092581.jpg"
+  },
+  {
+   "title": "Kairos",
+   "author": "Jenny Erpenbeck",
+   "format": "book",
+   "finished": "2026-12-30",
+   "showFrom": "2026-12-30",
+   "rating": 4,
+   "review": "A love affair that dies with East Germany. Cold and devastating.",
+   "lines": [
+    {
+     "name": "Romance",
+     "pts": [
+      3.5,
+      4.0,
+      4.5,
+      3.8,
+      4.5
+     ]
+    },
+    {
+     "name": "History",
+     "pts": [
+      4.1,
+      4.2,
+      4.1,
+      4.1,
+      4.1
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      3.0,
+      3.3,
+      3.8,
+      4.0,
+      4.0
+     ]
+    },
+    {
+     "name": "Heartbreak",
+     "pts": [
+      2.1,
+      2.4,
+      3.1,
+      3.6,
+      4.1
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1717352944i/58877223.jpg"
+  },
+  {
+   "title": "Annihilation",
+   "author": "Jeff VanderMeer",
+   "format": "book",
+   "finished": "2026-12-30",
+   "showFrom": "2026-12-30",
+   "rating": 4.25,
+   "review": "Four women walk into Area X. It gets under your skin.",
+   "lines": [
+    {
+     "name": "Sci-Fi",
+     "pts": [
+      4.3,
+      4.4,
+      4.8,
+      4.8,
+      4.6
+     ]
+    },
+    {
+     "name": "Spooky",
+     "pts": [
+      3.2,
+      4.0,
+      4.4,
+      4.6,
+      4.5
+     ]
+    },
+    {
+     "name": "Suspense",
+     "pts": [
+      2.6,
+      3.3,
+      4.2,
+      4.4,
+      4.4
+     ]
+    },
+    {
+     "name": "Arty",
+     "pts": [
+      3.9,
+      3.9,
+      3.9,
+      4.0,
+      3.9
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1403941587i/17934530.jpg"
+  },
+  {
+   "title": "Too Much Lip",
+   "author": "Melissa Lucashenko",
+   "format": "book",
+   "finished": "2026-12-30",
+   "showFrom": "2026-12-30",
+   "rating": 4.25,
+   "review": "Kerry Salter rides home on a stolen Harley. Furious, funny, very Australian.",
+   "lines": [
+    {
+     "name": "Comedy",
+     "pts": [
+      5.0,
+      4.9,
+      4.5,
+      4.2,
+      4.0
+     ]
+    },
+    {
+     "name": "Characters",
+     "pts": [
+      3.5,
+      3.8,
+      4.3,
+      4.5,
+      4.6
+     ]
+    },
+    {
+     "name": "Dialogue",
+     "pts": [
+      4.1,
+      4.2,
+      4.1,
+      4.2,
+      4.1
+     ]
+    },
+    {
+     "name": "History",
+     "pts": [
+      3.8,
+      3.9,
+      4.0,
+      4.0,
+      3.9
+     ]
+    }
+   ],
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1527538623i/40229412.jpg"
+  },
   {
    "title": "The Van",
    "author": "Roddy Doyle",

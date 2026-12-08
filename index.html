@@ -285,7 +285,7 @@ function openPubVerdict(ix){const r=PUBR.items[ix];if(!r)return;const it=pubItem
  const pv=dlg.querySelector('#pv');if(pv)pv.onclick=()=>{dlg.close();openVs(mine,ix)};
  dlg.querySelector('#ps').onclick=async()=>{toast('Drawing the verdict…');const bl=await verdictCard(it);if(!bl){toast('Couldn’t draw the card');return}dlg.close();openShare({blob:bl,cap:vCaption(it),slug:it.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40),head:'Share the verdict',preview:URL.createObjectURL(bl)})};
  dlg.showModal()}
-async function importReads(){try{const r=await fetch('reads.json',{cache:'no-cache'});if(!r.ok)throw 0;const raw=await r.json();const its=(raw.items||[]).map(pubItem);
+async function importReads(){try{const r=await fetch('reads.json',{cache:'no-cache'});if(!r.ok)throw 0;const raw=await r.json();const its=(raw.items||[]).filter(isLive).map(pubItem);
  dlg.innerHTML=`<form method="dialog" id="f"><h2 style="margin:0">Add the Batcave verdicts to your log?</h2><p style="margin:0">${its.length} books, with their dates, Bat-Ratings, reviews and graphs, go onto your Read shelf. Books already there are skipped (their finish dates are updated to match).</p><div class="dact"><button value="cancel">Not now</button><button class="pri" value="ok">Add ${its.length} books</button></div></form>`;
  dlg.querySelector('#f').onsubmit=e=>{if(e.submitter&&e.submitter.value!=='ok')return;const tk=i=>String(i.title||'').trim().toLowerCase();let n=0,m=0;
   its.forEach(i=>{const old=S.items.find(o=>o.shelf==='read'&&tk(o)===tk(i));if(old){let ch=false;if(i.finished&&old.finished!==i.finished){old.finished=i.finished;ch=true}if(okSrc(i.cover)&&i.cover.startsWith('https://')&&old.cover!==i.cover){old.cover=i.cover;ch=true}if(ch)m++;return}S.items.push(Object.assign({id:uid(),added:i.finished||today(),shelf:'read'},i));n++});setTimeout(()=>fillMyCovers(null),800);
@@ -837,7 +837,8 @@ function openImport(){
 const lkey=t=>norm(String(t||'').split(/[:(]/)[0]);
 const lev=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 9;let pr=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const cu=[i];for(let j=1;j<=b.length;j++)cu[j]=Math.min(pr[j]+1,cu[j-1]+1,pr[j-1]+(a[i-1]===b[j-1]?0:1));pr=cu}return pr[b.length]};
 const sameBook=(a,b)=>{const x=lkey(a),y=lkey(b);return !!x&&(x===y||(x.length>=6&&lev(x,y)<=(x.length>=12?2:1)))};
-const pubMatch=i=>{if(!PUBR||!PUBR.items||!PUBR.items.length)return -1;const ex=PUBR.items.findIndex(r=>lkey(r.title)===lkey(i.title));return ex>=0?ex:PUBR.items.findIndex(r=>sameBook(i.title,r.title))};
+const isLive=x=>!x.showFrom||String(x.showFrom)<=today();
+const pubMatch=i=>{if(!PUBR||!PUBR.items||!PUBR.items.length)return -1;const exs=PUBR.items.map((r,k)=>lkey(r.title)===lkey(i.title)?k:-1).filter(k=>k>=0),sur=r=>String(r.author||'').trim().split(/\s+/).pop().toLowerCase(),ex=exs.length>1?(exs.find(k=>sur(PUBR.items[k])&&String(i.creator||'').toLowerCase().includes(sur(PUBR.items[k])))??exs[0]):(exs[0]??-1);return ex>=0?ex:PUBR.items.findIndex(r=>sameBook(i.title,r.title))};
 function openVs(it,ix){const p=pubItem(PUBR.items[ix]),d=(it.rating&&p.rating)?it.rating-p.rating:null;
  const line=d===null?'':Math.abs(d)<.13?'Same Bat-Rating. Great minds.':d>0?`You rated it ${fmtN(d)} higher. Generous.`:`You rated it ${fmtN(-d)} lower. Harsh. Fair.`;
  const box=(who,x)=>`<div class="gbox" style="padding:10px 8px 4px"><div class="vlabel" style="margin:0 4px">${who}</div>${x.rating?`<div style="margin:2px 4px 6px">${bats(x.rating,22)} <b style="color:var(--sig);margin-left:4px">${fmtN(x.rating)}</b></div>`:''}${hasV(x)?graph(x.verdict,{mini:true})+legend(x.verdict):'<p class="note" style="margin:4px">No graph for this one.</p>'}</div>`;
@@ -916,7 +917,7 @@ app.addEventListener('click',onAct);
 dlg.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!dlg.contains(b))return;dlg.close();onAct(e)});
 app.addEventListener('input',e=>{if(e.target.id==='sq2'){shelfQ=e.target.value;const sb=document.getElementById('shelfBody');if(sb)sb.innerHTML=shelfBody()}});
 (async()=>{try{
- fetch('reads.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{PUBR={items:(Array.isArray(j.items)?j.items:[]).filter(x=>x&&x.title).sort((a,b)=>String(b.finished||'').localeCompare(String(a.finished||''))),state:'ok'};if(S.ms&&!S.ms.both&&!S.ms.bothChk){S.ms.bothChk=1;if(S.items.some(i=>i.rating&&pubMatch(i)>=0))S.ms.both=1;save()}render();setTimeout(fillPubCovers,600)}).catch(()=>{PUBR={items:[],state:'ok'};render()});
+ fetch('reads.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{PUBR={items:(Array.isArray(j.items)?j.items:[]).filter(x=>x&&x.title&&isLive(x)).sort((a,b)=>String(b.finished||'').localeCompare(String(a.finished||''))),state:'ok'};if(S.ms&&!S.ms.both&&!S.ms.bothChk){S.ms.bothChk=1;if(S.items.some(i=>i.rating&&pubMatch(i)>=0))S.ms.both=1;save()}render();setTimeout(fillPubCovers,600)}).catch(()=>{PUBR={items:[],state:'ok'};render()});
  const r=await fetch('tbr.json',{cache:'no-cache'});if(!r.ok)throw 0;const raw=await r.json();
  const arr=Array.isArray(raw.items)?raw.items:[];
  PUB={items:arr.map(x=>({t:String(x.title||'').trim(),c:String(x.author||''),f:FMT[x.format]?x.format:'book',cv:okSrc(x.cover)?x.cover:null})).filter(x=>x.t),state:'ok',updated:typeof raw.updated==='string'?raw.updated:''};
