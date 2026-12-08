@@ -43,6 +43,7 @@ h1{font-size:clamp(26px,7.5vw,34px)}h2{font-size:26px;margin:28px 0 10px}
 .about{gap:14px!important}
 .ab-hero{display:grid;justify-items:center;gap:6px;padding-top:6px}.ab-hero img{width:min(220px,60%);height:auto;mix-blend-mode:lighten}.ab-hero:focus{outline:none}
 .ab-kicker{margin:0;color:var(--dim);font-size:14px}
+.ab-me{display:flex;gap:14px;align-items:center;padding:14px;border-radius:14px;background:#0f0f0f;border:1px solid #262626}.ab-me img{width:76px;height:76px;flex:none;border-radius:50%;border:3px solid var(--sig);object-fit:cover;box-sizing:border-box}.ab-me div{display:grid;gap:3px;min-width:0}.ab-me b{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:30px;line-height:1;color:var(--ink)}.ab-me a{font-size:13px;font-weight:600;color:var(--sig);text-decoration:none}.ab-me p{margin:2px 0 0;font-size:14px;line-height:1.4;color:#aaaaaa}
 .ab-title{font-size:clamp(30px,8vw,40px);text-align:center;margin:4px 0 0;color:var(--ink)}
 .ab-lede{margin:0;text-align:center;font-size:17px;color:#cccccc}
 .ab-steps{list-style:none;margin:4px 0;padding:0;display:grid;gap:10px;counter-reset:s}
@@ -345,8 +346,9 @@ function openAbout(first){
  dlg.addEventListener('close',()=>dlg.querySelectorAll('video').forEach(v=>v.pause()),{once:true});
  dlg.innerHTML=`<form method="dialog" class="about">
  <div class="ab-hero" tabindex="-1" autofocus><img src="${LOGO}" alt="Batcave Books"><p class="ab-kicker">The reading log from @batcavebooks</p></div>
+ <div class="ab-me"><img src="garvan.jpg" alt="Garvan in a second-hand bookshop" width="76" height="76"><div><b>I’m Garvan.</b><a href="${IG}" target="_blank" rel="noopener">@batcavebooks</a><p>I read Batman, comics and literary fiction, then put every book on trial.</p></div></div>
  <h2 class="ab-title">Every book gets a verdict.</h2>
- <p class="ab-lede">Batman, comics and literary fiction, judged act by act. This is the log I keep score in. Now it’s yours.</p>
+ <p class="ab-lede">This is the log I keep score in. Now it’s yours.</p>
  <ol class="ab-steps">
   <li><b>Log it.</b><span>Search any book, trade or issue and put it on a shelf: TBR, Reading or Read.</span></li>
   <li><b>Judge it.</b><span>Run The Visual Verdict: up to four categories, five beats across three acts, then a Bat-Rating out of five.</span></li>
