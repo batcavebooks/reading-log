@@ -134,7 +134,7 @@ textarea{min-height:84px;resize:vertical}
 .rows{display:grid;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
 .row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:8px 12px;min-height:72px}
 form .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch;text-align:inherit;border-bottom:0;padding:0;min-height:0}
-.ab-vid{display:block;width:100%;max-width:420px;aspect-ratio:3/4;margin:4px auto 0;border-radius:14px;border:1px solid var(--line);background:#000}.row:last-child{border-bottom:0}
+.ab-vid{display:block;width:100%;max-width:300px;aspect-ratio:9/16;margin:4px auto 0;border-radius:14px;border:1px solid var(--line);background:#000}.row:last-child{border-bottom:0}
 .row .cov{width:44px;font-size:7px;padding:3px}.rt{display:grid;min-width:0}.rt b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rt span{font-size:13px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rr{display:flex;align-items:center;gap:6px;color:var(--sig)!important}
 .rg{width:84px}.rg .gmini{margin:0;max-width:84px}
 .yhead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;margin:14px 0 4px;text-align:left;font-family:"Bebas Neue",sans-serif;font-size:28px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:4px 2px}
@@ -327,23 +327,11 @@ const IG='https://www.instagram.com/batcavebooks/',TT='https://www.tiktok.com/@b
 const BMC='https://buymeacoffee.com/batcavebooks';
 const coffee=(t='Buy me a coffee')=>`<a class="coffee" href="${BMC}" target="_blank" rel="noopener">☕ ${t}</a>`;
 const follow=`<div class="follow"><a href="${IG}" target="_blank" rel="noopener">Instagram</a><a href="${TT}" target="_blank" rel="noopener">TikTok</a>${coffee()}</div>`;
-const APP_VER='1.12';
+const APP_VER='1.0';
 const TAGS='#BatcaveBooks #VisualVerdict #ABatcaveBooksFormat';
 const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const NOTES=[
- ['1.12','7 Dec 2026',['New how-to video on the About page: every feature in 40 seconds.','The “Put it on your home screen” steps are back on the About page.','Fixed the squashed Page box in “Where are you up to?” and the blank Format box when you add a book.']],
- ['1.11','7 Dec 2026',['30 new Batcave verdicts: the rest of my 2026 reading plus my 2025 reads, from The Other Valley to The Van.','Fixed finish dates on the 2025 verdicts.']],
- ['1.10','6 Dec 2026',['Anonymous weekly count: the app tells the Batcave “someone came back this week”, with no names and no books. Your log never leaves your phone.','Case files: a card pops up for your first book, your first verdict, and the first book you and the Batcave have both judged.','Smarter matching with the Batcave’s verdicts: subtitles, “The” and small typos no longer get in the way.']],
- ['1.9','5 Dec 2026',['Finished something by mistake? Tap “Not finished” on any Read book to put it back on Reading. Your verdict stays for when you really close the case.','Page counts now come through when you add a book from search, and Update progress fills in the total for books that were missing one.']],
- ['1.8','4 Dec 2026',['Cave sounds: a buzz when you log a book, close a case or hit your goal.','Optional sounds: a page flip, a wing flutter and a signal hum. Switch them on in About.']],
- ['1.7','3 Dec 2026',['New DNF shelf. Tap DNF on any book you’re giving up on and it gets stamped BAT-DNF’d. “Give it another go” puts it back on Reading.','Quick verdict: just a Bat-Rating and a line when you don’t want to draw the graph.','Reading progress: log your page or % on anything you’re reading.','Bring your books over from Goodreads or StoyGraph.'.replace('Stoy','Story'),'Backups are now a file you can save, with a nudge when you’re overdue.','A prompt at the start of each month to share last month’s recap.','Anonymous visit counts, so I know the app’s being used. No names, no books, no cookies. Your log never leaves your phone.','“vs the Batcave”: compare your verdict with mine on any book I’ve reviewed.']],
- ['1.6','3 Dec 2026',['Tapping Month jumps you back to this month.','Missing covers now load by themselves in the background.']],
- ['1.5','3 Dec 2026',['Covers are found automatically for the Batcave verdicts and TBR.','New “Find covers” button on your shelves.']],
- ['1.4','3 Dec 2026',['The Batcave tab: browse every Visual Verdict from @batcavebooks, share them, and add them to your TBR.','Long titles now fit on verdict cards.']],
- ['1.3','3 Dec 2026',['Restore backup adds books to your log instead of wiping it.']],
- ['1.2','3 Dec 2026',['New welcome screen, with install steps for Android and iPhone.']],
- ['1.1','3 Dec 2026',['New readers get a “Fresh start” instead of being told they’re behind.','Pace only says “behind” once you’re a whole book behind.','Covers that won’t load show a title cover instead of a blank box.']],
- ['1.0','3 Dec 2026',['The Batcave opens: log reads, The Visual Verdict, Bat-Ratings, yearly goals, shelves, cover search and share cards.']]];
+ ['1.0','9 Dec 2026',['Log every book and comic, with covers and page tracking.','Judge it with The Visual Verdict and a Bat-Rating.','Share verdict cards to Instagram, TikTok or WhatsApp.','Monthly and yearly goals, streaks and recaps.','See how your verdicts stack up against the Batcave.','No sign-up. Your books stay on your phone.']]];
 function openNotes(){
  dlg.innerHTML=`<form method="dialog" class="about"><h2 style="margin:0">Patch notes</h2><div><span class="badge">VERSION ${APP_VER}</span> <span class="note">You’re on the latest.</span></div>
  ${NOTES.map(([v,d,l],ix)=>`<div class="ab-sec"><h3>v${v}${ix===0?' <span class="note" style="font-family:Barlow,sans-serif">· current</span>':''}</h3><p class="note" style="margin:-2px 0 6px">${d}</p><ul class="pn">${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}
@@ -364,7 +352,7 @@ function openAbout(first){
   <li><b>Judge it.</b><span>Run The Visual Verdict: up to four categories, five beats across three acts, then a Bat-Rating out of five.</span></li>
   <li><b>Share it.</b><span>Every verdict becomes a card for Instagram, TikTok or WhatsApp.</span></li>
  </ol>
- <div class="ab-sec"><h3>See it in 40 seconds</h3><video class="ab-vid" src="howto.mp4" poster="howto.jpg" controls playsinline preload="none" aria-label="How to use the Batcave Reading Log, step by step"></video></div>
+ <div class="ab-sec"><h3>See it in under a minute</h3><video class="ab-vid" src="howto.mp4" poster="howto.jpg" controls playsinline preload="none" aria-label="How to use the Batcave Reading Log, step by step"></video></div>
  <div class="ab-sec"><h3>House rules</h3><p>Plenty of Batman. No romantasy. No jury, no appeal. The verdict is final.</p></div>
  <div class="ab-sec"><h3>From the Batcave</h3>
   <p><b>The Visual Verdict:</b> reviews graphed scene by scene.</p>
