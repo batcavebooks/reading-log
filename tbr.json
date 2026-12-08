@@ -1,9 +1,29 @@
 {
-  "updated": "2026-12-03",
-  "items": [
-    { "title": "Gotham Central, Book One", "author": "Ed Brubaker, Greg Rucka", "format": "gn" },
-    { "title": "Batman: Noel", "author": "Lee Bermejo", "format": "gn" },
-    { "title": "A Christmas Carol", "author": "Charles Dickens", "format": "book" },
-    { "title": "Batman: Arkham Asylum", "author": "Grant Morrison", "format": "gn" }
-  ]
+ "updated": "2026-12-08",
+ "items": [
+  {
+   "title": "Watch the Quiet Snow",
+   "author": "Mick Herron",
+   "format": "book",
+   "cover": "https://www.hachette.co.uk/wp-content/uploads/2026/04/hbg-title-watch-the-quiet-snow-35.jpg?w=640"
+  },
+  {
+   "title": "Scion",
+   "author": "James Islington",
+   "format": "book",
+   "cover": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781668239261/scion-9781668239261_lg.jpg"
+  },
+  {
+   "title": "The Weight of Angels",
+   "author": "John Boyne",
+   "format": "book",
+   "cover": "https://cdn.penguin.co.uk/dam-assets/books/9781529943849/9781529943849-jacket-large.jpg"
+  },
+  {
+   "title": "Beautiful Star",
+   "author": "Yukio Mishima",
+   "format": "book",
+   "cover": "https://cdn.penguin.co.uk/dam-assets/books/9780241441091/9780241441091-jacket-large.jpg"
+  }
+ ]
 }

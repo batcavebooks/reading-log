@@ -268,7 +268,7 @@ function ring(p,label,id){const C=2*Math.PI*120;return `<svg viewBox="0 0 300 30
  </svg>`}
 /* ---------- public TBR (owner publishes, followers browse + copy) ---------- */
 let PUBR={items:[],state:'loading'};
-const pubItem=r=>{const used=[];return {title:r.title,creator:r.author||'',format:r.format||'book',finished:r.finished||'',rating:r.rating||null,review:r.review||'',cover:r.cover||COV[ckey(r.title,r.author)]||null,verdict:Array.isArray(r.lines)&&r.lines.length?{lines:r.lines.map(l=>{const c=colFor(l.name,used);used.push(c);return {name:l.name,color:c,pts:l.pts}})}:null}};
+const pubItem=r=>{const used=[];return {title:r.title,creator:r.author||'',format:r.format||'book',finished:r.finished||'',rating:r.rating||null,review:r.review||'',cover:(okSrc(r.cover)?r.cover:null)||COV[ckey(r.title,r.author)]||null,verdict:Array.isArray(r.lines)&&r.lines.length?{lines:r.lines.map(l=>{const c=colFor(l.name,used);used.push(c);return {name:l.name,color:c,pts:l.pts}})}:null}};
 function pubVerdicts(){
  if(PUBR.state==='loading')return '<div class="empty">Opening the verdicts…</div>';
  if(!PUBR.items.length)return '';
@@ -280,7 +280,7 @@ function openPubVerdict(ix){const r=PUBR.items[ix];if(!r)return;const it=pubItem
  ${it.verdict?`<div class="gbox">${graph(it.verdict)}${legend(it.verdict)}</div>`:''}
  ${it.review?`<p class="rev" style="font-size:16px;margin:0">“${esc(it.review)}”</p>`:''}
  <div class="dact">${has?'<span class="tag" style="color:var(--sig);border-color:var(--sig);align-self:center">On your shelves</span>':'<button type="button" class="pri" id="pg">Add to my TBR</button>'}${mine?'<button type="button" id="pv">Compare with yours</button>':''}<button type="button" id="ps">Share this verdict</button><button value="cancel">Close</button></div></form>`;
- const pg=dlg.querySelector('#pg');if(pg)pg.onclick=()=>{S.items.push({id:uid(),added:today(),title:it.title,creator:it.creator,format:it.format,shelf:'tbr',cover:null,finished:null,rating:null,review:'',verdict:null,from:'batcavebooks'});save();dlg.close();render();toast('Added to your TBR')};
+ const pg=dlg.querySelector('#pg');if(pg)pg.onclick=()=>{S.items.push({id:uid(),added:today(),title:it.title,creator:it.creator,format:it.format,shelf:'tbr',cover:okSrc(it.cover)?it.cover:null,finished:null,rating:null,review:'',verdict:null,from:'batcavebooks'});save();dlg.close();render();toast('Added to your TBR')};
  const pv=dlg.querySelector('#pv');if(pv)pv.onclick=()=>{dlg.close();openVs(mine,ix)};
  dlg.querySelector('#ps').onclick=async()=>{toast('Drawing the verdict…');const bl=await verdictCard(it);if(!bl){toast('Couldn’t draw the card');return}dlg.close();openShare({blob:bl,cap:vCaption(it),slug:it.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40),head:'Share the verdict',preview:URL.createObjectURL(bl)})};
  dlg.showModal()}
@@ -299,7 +299,7 @@ function vPub(){
  else if(PUB.state==='nodb')body='<div class="empty">Couldn’t open the Batcave TBR. Check your connection and try again.</div>';
  else if(PUB.state==='err')body='<div class="empty">Couldn’t reach the Batcave. Try again in a bit.</div>';
  else if(!PUB.items.length)body=`<div class="empty">${OWNER?'Your TBR shelf is empty, so followers see nothing yet.':'The pile is empty. Suspicious.'}</div>`;
- else body=PUB.items.map((p,ix)=>{const has=mine.has(p.t.trim().toLowerCase());return `<article class="otg sm">${cover({title:p.t,cover:COV[ckey(p.t,p.c)]||null})}<div class="meta"><h3>${esc(p.t)}</h3><div class="by">${esc(p.c||'Unknown creator')}</div><span class="tag">${esc(FMT[p.f]||'Book')}</span>${OWNER?'':`<div class="acts">${has?'<span class="tag" style="color:var(--sig);border-color:var(--sig)">On your shelves</span>':`<button class="pri" data-act="grab" data-ix="${ix}">Add to my TBR</button>`}</div>`}</div></article>`}).join('');
+ else body=PUB.items.map((p,ix)=>{const has=mine.has(p.t.trim().toLowerCase());return `<article class="otg sm">${cover({title:p.t,cover:p.cv||COV[ckey(p.t,p.c)]||null})}<div class="meta"><h3>${esc(p.t)}</h3><div class="by">${esc(p.c||'Unknown creator')}</div><span class="tag">${esc(FMT[p.f]||'Book')}</span>${OWNER?'':`<div class="acts">${has?'<span class="tag" style="color:var(--sig);border-color:var(--sig)">On your shelves</span>':`<button class="pri" data-act="grab" data-ix="${ix}">Add to my TBR</button>`}</div>`}</div></article>`}).join('');
  return `<section class="intro"><h3>Welcome to the Batcave</h3><p>Batman, comics and literary fiction. No romantasy. Every book gets The Visual Verdict: no jury, no appeal.</p><div class="follow"><a href="${IG}" target="_blank" rel="noopener">Instagram</a><a href="${TT}" target="_blank" rel="noopener">TikTok</a><button data-act="about">More about the Batcave</button></div></section><p class="note" style="margin:14px 0 10px">${OWNER?'This is what followers see. It updates from your TBR shelf automatically.':'What’s next in the Batcave. Add anything that catches your eye to your own TBR.'}${PUB.updated?' Updated '+esc(PUB.updated)+'.':''}</p>${pubVerdicts()}<h2>Up next in the Batcave</h2><div class="list">${body}</div>`}
 const finishedIn=k=>S.items.filter(i=>i.shelf==='read'&&(i.finished||'').startsWith(k)).sort((a,b)=>(b.finished||'').localeCompare(a.finished||''));
 window.covErr=im=>{const d=im.parentNode;if(!d)return;const h=+im.dataset.h||0;d.style.background=`linear-gradient(160deg,hsl(${h} 45% 32%),hsl(${(h+40)%360} 50% 14%))`;d.textContent=im.dataset.t||''};
@@ -532,7 +532,7 @@ async function findCover(title,creator){
  try{localStorage.setItem(CKEY,JSON.stringify(COV))}catch(e){}return COV[k]}
 let covBusy=false;
 async function fillPubCovers(){if(covBusy)return;covBusy=true;let changed=false;
- const jobs=[...PUBR.items.map(r=>[r.title,r.author]),...(PUB.items||[]).map(p=>[p.t,p.c])].filter(([t,c])=>COV[ckey(t,c)]===undefined);
+ const jobs=[...PUBR.items.filter(r=>!okSrc(r.cover)).map(r=>[r.title,r.author]),...(PUB.items||[]).filter(p=>!p.cv).map(p=>[p.t,p.c])].filter(([t,c])=>COV[ckey(t,c)]===undefined);
  for(const [t,c] of jobs){await findCover(t,c);changed=true;await new Promise(z=>setTimeout(z,250))}
  covBusy=false;if(changed&&(location.hash.slice(1)||'month')==='shelves')render()}
 let myBusy=false;
@@ -674,6 +674,42 @@ async function tallCard(src){const bm=await createImageBitmap(src),c=document.cr
  x.font='700 34px Barlow,sans-serif';x.fillStyle='#f5f5f5';x.textAlign='center';x.fillText('@batcavebooks',540,250);x.fillStyle='#f0c040';x.font='56px "Bebas Neue",Impact,sans-serif';x.fillText('NO JURY. NO APPEAL. JUST THE VERDICT.',540,1760);
  return new Promise(r=>c.toBlob(r,'image/png'))}
 function vCaption(it){return `The Visual Verdict: ${it.title}${it.creator?' by '+it.creator:''}.`+(it.review?`\n“${it.review}”`:'')+(it.rating?`\n${fmtN(it.rating)} Batarangs out of 5.`:'')+`\n\nNo jury. No appeal. Just the verdict.\n@batcavebooks ${TAGS}`}
+async function disagreeCard(it,p){
+ try{await Promise.all([document.fonts.load('80px "Bebas Neue"'),document.fonts.load('700 30px Barlow')])}catch(e){}
+ const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const BB='"Bebas Neue",Impact,sans-serif',BR='Barlow,sans-serif',me=it.rating,gv=p.rating,d=Math.abs(me-gv),same=d<.13;
+ x.fillStyle='#0a0a0a';x.fillRect(0,0,W,H);const gr=x.createRadialGradient(W/2,-60,40,W/2,-60,820);gr.addColorStop(0,'rgba(240,192,64,.28)');gr.addColorStop(1,'rgba(240,192,64,0)');x.fillStyle=gr;x.fillRect(0,0,W,700);
+ x.textAlign='center';
+ const tag=same?'SAME VERDICT':'CASE CONTESTED';try{x.letterSpacing='5px'}catch(e){}x.font=`54px ${BB}`;const bw=x.measureText(tag).width+60;x.strokeStyle=same?'#5cc46a':'#e42d32';x.lineWidth=4;x.beginPath();x.roundRect((W-bw)/2,60,bw,78,39);x.stroke();x.fillStyle=same?'#5cc46a':'#e42d32';x.fillText(tag,W/2+2,118);try{x.letterSpacing='0px'}catch(e){}
+ // cover
+ const cw=210,ch=315,cx=(W-cw)/2,cy=170;x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=30;x.shadowOffsetY=12;x.fillStyle='#1a1a1a';x.beginPath();x.roundRect(cx,cy,cw,ch,10);x.fill();x.restore();
+ x.save();x.beginPath();x.roundRect(cx,cy,cw,ch,10);x.clip();const im=it.cover?await loadImg(it.cover):(p.cover?await loadImg(p.cover):null);
+ if(im){const s=Math.max(cw/im.width,ch/im.height);x.drawImage(im,cx+(cw-im.width*s)/2,cy+(ch-im.height*s)/2,im.width*s,im.height*s)}
+ else{const h=hue(it.title),lg=x.createLinearGradient(cx,cy,cx+cw,cy+ch);lg.addColorStop(0,`hsl(${h} 45% 32%)`);lg.addColorStop(1,`hsl(${(h+40)%360} 50% 14%)`);x.fillStyle=lg;x.fillRect(cx,cy,cw,ch);x.fillStyle='#fff';x.font=`700 26px ${BR}`;x.textAlign='left';wrap(x,it.title,cx+18,cy+ch-110,cw-36,30,3);x.textAlign='center'}
+ x.restore();
+ // title
+ let fs=84;x.fillStyle='#f5f5f5';x.font=`${fs}px ${BB}`;const T=String(it.title).toUpperCase();while(x.measureText(T).width>W-140&&fs>44){fs-=4;x.font=`${fs}px ${BB}`}
+ let t=T;while(x.measureText(t).width>W-140&&t.length>4)t=t.slice(0,-2);if(t!==T)t=t.trim()+'…';x.fillText(t,W/2,cy+ch+fs+16);
+ let y=cy+ch+fs+16;if(it.creator){x.fillStyle='#aaaaaa';x.font=`600 30px ${BR}`;x.fillText('by '+it.creator,W/2,y+46);y+=46}
+ // panels
+ const py=y+44,pw=430,ph=300,gap=40,lx=(W-2*pw-gap)/2,rx=lx+pw+gap;
+ const bats=(r,col,bx,by)=>{const bw2=62,bh=Math.round(62/BATR),g=12,tot=5*bw2+4*g,sx=bx-tot/2;const tb=cl=>{const q0=document.createElement('canvas');q0.width=bw2;q0.height=bh;const q=q0.getContext('2d');q.drawImage(BATIMG,0,0,bw2,bh);q.globalCompositeOperation='source-in';q.fillStyle=cl;q.fillRect(0,0,bw2,bh);return q0};const dr=f=>{const t2=tb(f);for(let i=0;i<5;i++)x.drawImage(t2,sx+i*(bw2+g),by)};dr('#262626');x.save();x.beginPath();for(let i=0;i<5;i++){const f=Math.max(0,Math.min(1,r-i));if(f>0)x.rect(sx+i*(bw2+g),by-4,bw2*f,bh+8)}x.clip();dr(col);x.restore()};
+ const panel=(px,label,val,gold)=>{x.fillStyle='#141414';x.strokeStyle=gold?'#f0c040':'#2a2a2a';x.lineWidth=gold?4:2;x.beginPath();x.roundRect(px,py,pw,ph,14);x.fill();x.stroke();
+  x.fillStyle=gold?'#f0c040':'#aaaaaa';try{x.letterSpacing='3px'}catch(e){}x.font=`700 28px ${BR}`;x.fillText(label,px+pw/2,py+56);try{x.letterSpacing='0px'}catch(e){}
+  x.fillStyle=gold?'#f0c040':'#f5f5f5';x.font=`150px ${BB}`;x.fillText(fmtN(val),px+pw/2,py+200);bats(val,gold?'#f0c040':'#f5f5f5',px+pw/2,py+228)};
+ panel(lx,'MY VERDICT',me,false);panel(rx,'@BATCAVEBOOKS',gv,true);
+ // stamp
+ const st=same?'GREAT MINDS':d===1?'ONE BAT APART':fmtN(d)+' BATS APART';x.save();x.translate(W/2,py+ph+34);x.rotate(-.05);x.font=`58px ${BB}`;const sw=x.measureText(st).width+50;x.fillStyle='#0a0a0a';x.strokeStyle=same?'#5cc46a':'#e42d32';x.lineWidth=6;x.beginPath();x.roundRect(-sw/2,-44,sw,82,8);x.fill();x.stroke();x.fillStyle=same?'#5cc46a':'#e42d32';x.fillText(st,0,20);x.restore();
+ // line
+ x.fillStyle='#f5f5f5';x.font=`700 40px ${BR}`;const L=same?`@batcavebooks gave it ${fmtN(gv)}. So did I.`:`@batcavebooks gave it ${fmtN(gv)}. I gave it ${fmtN(me)}.`;let fz=40;while(x.measureText(L).width>W-140&&fz>26){fz-=2;x.font=`700 ${fz}px ${BR}`}x.fillText(L,W/2,py+ph+146);
+ x.fillStyle='#aaaaaa';x.font=`600 30px ${BR}`;x.fillText(same?'The cave approves.':'Who got it right?',W/2,py+ph+194);
+ // footer
+ x.textAlign='left';x.fillStyle='#222222';x.fillRect(70,1240,W-140,2);if(LOGOIMG.complete)x.drawImage(LOGOIMG,64,1252,124,65);
+ x.fillStyle='#555555';x.font=`600 26px ${BR}`;x.fillText('@batcavebooks',200,1296);x.fillStyle='#f0c040';x.textAlign='right';x.font=`600 26px ${BR}`;x.fillText('log.batcavebooks.com',W-70,1296);x.textAlign='left';
+ x.fillStyle='#f0c040';x.fillRect(0,H-14,W,14);
+ return new Promise(r=>c.toBlob(r,'image/png'));
+}
+const dCaption=(it,p)=>Math.abs(it.rating-p.rating)<.13?`@batcavebooks gave ${it.title} ${fmtN(p.rating)}. So did I. The cave approves.\n\nLog your own verdicts: log.batcavebooks.com\n${TAGS}`:`@batcavebooks gave ${it.title} ${fmtN(p.rating)}. I gave it ${fmtN(it.rating)}. Who got it right?\n\nLog your own verdicts: log.batcavebooks.com\n${TAGS}`;
 async function verdictCard(it){
  try{await Promise.all([document.fonts.load('80px "Bebas Neue"'),document.fonts.load('700 30px Barlow'),document.fonts.load('italic 30px Barlow')])}catch(e){}
  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
@@ -811,7 +847,7 @@ function msCard(kind,it,then){S.ms=S.ms||{};S.ms[kind]=1;save();const T=esc(it.t
  else{const d=Math.abs(it.rating-p.rating),same=d<.13;body=`<div class="mh"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">CASE FILE · ${esc(String(it.title).split(':')[0].toUpperCase())}</span><span style="color:${same?'#5cc46a':'var(--red)'}">${same?'AGREED':'CONTESTED'}</span></div><div class="pair"><div><span class="k">YOUR VERDICT</span><span class="n">${fmtN(it.rating)}</span><i class="batic" style="width:32px"></i></div><div class="gc"><span class="k" style="color:var(--sig)">THE BATCAVE</span><span class="n" style="color:var(--sig)">${fmtN(p.rating)}</span><i class="batic on" style="width:32px;background:var(--sig)"></i></div><span class="stamp">${same?'SAME VERDICT':d===1?'ONE BAT APART':fmtN(d)+' BATS APART'}</span></div><h2>We’ve both judged this one.</h2><p>${same?`You: ${fmtN(it.rating)}. Me: ${fmtN(p.rating)}. Great minds.`:`You: ${fmtN(it.rating)}. Me: ${fmtN(p.rating)}. One of us is wrong, and it isn’t&nbsp;me. Discuss.`}</p><button class="pri" value="share">${same?'Share it':'Call me out'}</button><button class="ghost" value="vs">vs the Batcave</button>`}
  dlg.innerHTML=`<form method="dialog" id="f" class="msc">${body}</form>`;
  dlg.querySelector('#f').onsubmit=async e=>{const v=e.submitter&&e.submitter.value;
-  if(v==='share'){e.preventDefault();toast('Drawing the verdict…');const bl=await verdictCard(it);if(!bl){toast('Couldn’t draw the card');return}openShare({blob:bl,cap:vCaption(it),slug:it.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40),head:'Share verdict',preview:URL.createObjectURL(bl)});return}
+  if(v==='share'){e.preventDefault();toast('Drawing the verdict…');const dc=kind==='both'&&p;const bl=dc?await disagreeCard(it,p):await verdictCard(it);if(!bl){toast('Couldn’t draw the card');return}openShare({blob:bl,cap:dc?dCaption(it,p):vCaption(it),slug:it.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40),head:'Share verdict',preview:URL.createObjectURL(bl)});return}
   if(v==='vs'){e.preventDefault();openVs(it,ix);return}
   if(then)setTimeout(then,60)};
  if(!dlg.open)dlg.showModal()}
@@ -845,7 +881,7 @@ const onAct=async e=>{const b=e.target.closest('[data-act]');if(!b)return;const 
  else if(a==='pubgo'){shelf='pub';if(location.hash==='#shelves')render();else location.hash='shelves'}
  else if(a==='findcov'){b.disabled=true;fillMyCovers(b)}
  else if(a==='pubv')openPubVerdict(+b.dataset.ix);
- else if(a==='grab'){const p=PUB.items&&PUB.items[+b.dataset.ix];if(p){S.items.push({id:uid(),added:today(),title:p.t,creator:p.c||'',format:FMT[p.f]?p.f:'book',shelf:'tbr',cover:null,finished:null,rating:null,review:'',verdict:null,from:'batcavebooks'});save();render();toast('Added to your TBR')}}
+ else if(a==='grab'){const p=PUB.items&&PUB.items[+b.dataset.ix];if(p){S.items.push({id:uid(),added:today(),title:p.t,creator:p.c||'',format:FMT[p.f]?p.f:'book',shelf:'tbr',cover:p.cv||COV[ckey(p.t,p.c)]||null,finished:null,rating:null,review:'',verdict:null,from:'batcavebooks'});save();render();toast('Added to your TBR')}}
  else if(a==='prog'&&it)openProg(it);
  else if(a==='vs'&&it){const ix=pubMatch(it);if(ix>=0)openVs(it,ix)}
  else if(a==='bfile')saveBackupFile();
@@ -874,7 +910,7 @@ app.addEventListener('input',e=>{if(e.target.id==='sq2'){shelfQ=e.target.value;c
  fetch('reads.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{PUBR={items:(Array.isArray(j.items)?j.items:[]).filter(x=>x&&x.title).sort((a,b)=>String(b.finished||'').localeCompare(String(a.finished||''))),state:'ok'};if(S.ms&&!S.ms.both&&!S.ms.bothChk){S.ms.bothChk=1;if(S.items.some(i=>i.rating&&pubMatch(i)>=0))S.ms.both=1;save()}render();setTimeout(fillPubCovers,600)}).catch(()=>{PUBR={items:[],state:'ok'};render()});
  const r=await fetch('tbr.json',{cache:'no-cache'});if(!r.ok)throw 0;const raw=await r.json();
  const arr=Array.isArray(raw.items)?raw.items:[];
- PUB={items:arr.map(x=>({t:String(x.title||'').trim(),c:String(x.author||''),f:FMT[x.format]?x.format:'book'})).filter(x=>x.t),state:'ok',updated:typeof raw.updated==='string'?raw.updated:''};
+ PUB={items:arr.map(x=>({t:String(x.title||'').trim(),c:String(x.author||''),f:FMT[x.format]?x.format:'book',cv:okSrc(x.cover)?x.cover:null})).filter(x=>x.t),state:'ok',updated:typeof raw.updated==='string'?raw.updated:''};
 }catch(e){PUB.state='nodb'}
  if((location.hash.slice(1)||'month')==='shelves'||!S.items.length)render()})();
 addEventListener('hashchange',render);
