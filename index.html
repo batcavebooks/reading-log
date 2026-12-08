@@ -343,10 +343,17 @@ function openAbout(first){
  const inst=/(^|\.)batcavebooks\.com$|github\.io$/.test(location.hostname)&&!matchMedia('(display-mode: standalone)').matches?`<div class="ab-sec"><h3>Put it on your home screen</h3>
   <p><b>Android:</b> Chrome → ⋮ → <b>Add to home screen</b>.</p>
   <p><b>iPhone:</b> Safari → Share → <b>Add to Home Screen</b>. Install first, then log, because iPhone keeps the home-screen app’s books separate from Safari’s.</p></div>`:'';
+const me=`<div class="ab-me"><img src="garvan.jpg" alt="Garvan in a second-hand bookshop" width="76" height="76"><div><b>I’m Garvan.</b><a href="${IG}" target="_blank" rel="noopener">@batcavebooks</a><p>I read Batman, comics and literary fiction, then put every book on trial.</p></div></div>`;
+ if(first){dlg.innerHTML=`<form method="dialog" class="about">
+ <div class="ab-hero" tabindex="-1" autofocus><img src="${LOGO}" alt="Batcave Books"><p class="ab-kicker">The reading log from @batcavebooks</p></div>
+ ${me}
+ <h2 class="ab-title">Every book gets a verdict.</h2>
+ <p class="ab-lede">This is the log I keep score in. Now it’s yours.</p>
+ <div class="dact"><button value="cancel" class="pri" style="width:100%">Enter the Cave</button></div></form>`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;return}
  dlg.addEventListener('close',()=>dlg.querySelectorAll('video').forEach(v=>v.pause()),{once:true});
  dlg.innerHTML=`<form method="dialog" class="about">
  <div class="ab-hero" tabindex="-1" autofocus><img src="${LOGO}" alt="Batcave Books"><p class="ab-kicker">The reading log from @batcavebooks</p></div>
- <div class="ab-me"><img src="garvan.jpg" alt="Garvan in a second-hand bookshop" width="76" height="76"><div><b>I’m Garvan.</b><a href="${IG}" target="_blank" rel="noopener">@batcavebooks</a><p>I read Batman, comics and literary fiction, then put every book on trial.</p></div></div>
+ ${me}
  <h2 class="ab-title">Every book gets a verdict.</h2>
  <p class="ab-lede">This is the log I keep score in. Now it’s yours.</p>
  <ol class="ab-steps">
